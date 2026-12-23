@@ -50,7 +50,10 @@ p {
 }
 .tela {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   margin: 0 auto;
   max-width: 520px;
   display: flex;
@@ -59,13 +62,19 @@ p {
 }
 .pano {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   background: var(--cenario) center 62%/cover;
 }
 .pano::after {
   content: "";
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   background: var(--veu);
   transition: opacity .4s;
 }
@@ -498,7 +507,7 @@ body {
     let ctx = null;
     const acordar = () => {
       try {
-        ctx ||= new (window.AudioContext || window.webkitAudioContext)();
+        ctx || (ctx = new (window.AudioContext || window.webkitAudioContext)());
         ctx.resume();
       } catch {
         ctx = null;
@@ -539,10 +548,12 @@ body {
     } catch {
     }
     const gravar = () => {
+      const valor = JSON.stringify(dados);
       try {
-        localStorage.setItem(CHAVE, JSON.stringify(dados));
+        localStorage.setItem(CHAVE, valor);
       } catch {
       }
+      dispatchEvent(new CustomEvent("gravou", { detail: { chave: CHAVE, valor } }));
     };
     const som = criarSom(cfg.sons, () => dados.som);
     let p = null;
@@ -557,6 +568,7 @@ body {
     };
     const capitulo = (i) => cfg.capitulos.find((c) => i >= c.de && i <= c.ate);
     function abrir(chave) {
+      var _a2, _b;
       const diario = chave[0] === "d", i = diario ? -1 : +chave.slice(1);
       const nivel = diario ? doDia() : NIVEIS2[i];
       const salvo = dados.partidas[chave];
@@ -571,8 +583,8 @@ body {
         dica: null,
         anotar: false,
         passado: [],
-        v: salvo?.v?.length === n2 ? [...salvo.v] : Array(n2).fill(VAZIO),
-        notas: salvo?.notas?.length === n2 ? [...salvo.notas] : Array(n2).fill(0)
+        v: ((_a2 = salvo == null ? void 0 : salvo.v) == null ? void 0 : _a2.length) === n2 ? [...salvo.v] : Array(n2).fill(VAZIO),
+        notas: ((_b = salvo == null ? void 0 : salvo.notas) == null ? void 0 : _b.length) === n2 ? [...salvo.notas] : Array(n2).fill(0)
       };
       if (!diario) dados.ultimo = i;
       gravar();
@@ -680,7 +692,7 @@ body {
       p.sel = d[0];
       atualizar();
       const nomes = d[1].map((k) => cfg.pistaTexto(p.nivel.pistas[k]));
-      avisar((nomes.length === 0 ? "Dá para decidir a casa marcada pela linha e pela coluna." : nomes.length === 1 ? `A pista ${nomes[0]} decide a casa marcada.` : nomes.length <= 3 ? `Cruze as pistas ${nomes.slice(0, -1).join(", ")} e ${nomes.at(-1)}: elas decidem a casa marcada.` : "Cruze as pistas em destaque: elas decidem a casa marcada.") + " Toque em Dica de novo para preencher.");
+      avisar((nomes.length === 0 ? "Dá para decidir a casa marcada pela linha e pela coluna." : nomes.length === 1 ? `A pista ${nomes[0]} decide a casa marcada.` : nomes.length <= 3 ? `Cruze as pistas ${nomes.slice(0, -1).join(", ")} e ${nomes[nomes.length - 1]}: elas decidem a casa marcada.` : "Cruze as pistas em destaque: elas decidem a casa marcada.") + " Toque em Dica de novo para preencher.");
       som.tocar("dica");
     }
     function montarCasas() {
@@ -806,9 +818,10 @@ body {
     }
     function pintarNiveis() {
       $("lista").innerHTML = cfg.capitulos.map((c) => {
+        var _a2;
         let feitos = 0, bolas = "";
         for (let i = c.de; i <= c.ate; i++) {
-          const ok = dados.feitos["n" + i], meio = !ok && dados.partidas["n" + i]?.v.some((x) => x !== VAZIO);
+          const ok = dados.feitos["n" + i], meio = !ok && ((_a2 = dados.partidas["n" + i]) == null ? void 0 : _a2.v.some((x) => x !== VAZIO));
           feitos += ok ? 1 : 0;
           bolas += `<button class="nivel${ok ? " ok" : meio ? " meio" : ""}" data-i="${i}" aria-label="${c.nome} ${i - c.de + 1}${ok ? ", resolvido" : meio ? ", em andamento" : ""}">${i - c.de + 1}</button>`;
         }
@@ -890,19 +903,28 @@ body {
       avisar("Tabuleiro limpo. Desfazer traz tudo de volta.");
     };
     addEventListener("keydown", (e) => {
+      var _a2;
       if (document.body.dataset.tela !== "jogo" || document.querySelector("dialog[open]")) return;
       if (e.key === "Backspace" || e.key === "Delete") colocar(VAZIO);
       else if (e.key === "z" && (e.ctrlKey || e.metaKey)) $("desfazer").click();
       else {
-        const v = cfg.atalho?.(e.key, p.nivel.n);
+        const v = (_a2 = cfg.atalho) == null ? void 0 : _a2.call(cfg, e.key, p.nivel.n);
         if (v !== void 0) colocar(v);
       }
+    });
+    addEventListener("voltar", (e) => {
+      const janela = document.querySelector("dialog[open]"), tela = document.body.dataset.tela;
+      if (janela) janela.close();
+      else if (tela === "jogo") ir("niveis");
+      else if (tela === "niveis") ir("inicio");
+      else return;
+      e.preventDefault();
     });
     addEventListener("hashchange", mostrar);
     new ResizeObserver(ajustar).observe($("palco"));
     cfg.pronto.then(() => {
       mostrar();
-      rolando ||= requestAnimationFrame(laco);
+      rolando || (rolando = requestAnimationFrame(laco));
     });
   }
 
@@ -1080,6 +1102,16 @@ body {
     semente = (semente * 16807 + 11) % 2147483647;
     return semente / 2147483647;
   };
+  var _a;
+  (_a = CanvasRenderingContext2D.prototype).roundRect ?? (_a.roundRect = function(x, y, w, h, r) {
+    const [a, b, c, d] = Array.isArray(r) ? r : [r, r, r, r];
+    this.moveTo(x + a, y);
+    this.arcTo(x + w, y, x + w, y + h, b);
+    this.arcTo(x + w, y + h, x, y + h, c);
+    this.arcTo(x, y + h, x, y, d);
+    this.arcTo(x, y, x + w, y, a);
+    this.closePath();
+  });
   var Quadro = class {
     constructor(canvas, nivel, calmo) {
       this.canvas = canvas;
@@ -1117,7 +1149,7 @@ body {
       g.roundRect(x, y, w, h, r);
     }
     sprite(im, x, y, tam, giro = 0, alfa = 1, porAltura = false) {
-      if (!im?.naturalWidth) return;
+      if (!(im == null ? void 0 : im.naturalWidth)) return;
       const k = tam / (porAltura ? im.naturalHeight : Math.max(im.naturalWidth, im.naturalHeight));
       const w = im.naturalWidth * k, h = im.naturalHeight * k, g = this.g;
       g.save();
@@ -1243,14 +1275,15 @@ body {
     por(e) {
       super.por(e);
       e.v.forEach((x, j) => {
-        if (x === (this.antes?.v[j] ?? VAZIO2)) return;
+        var _a2, _b;
+        if (x === (((_a2 = this.antes) == null ? void 0 : _a2.v[j]) ?? VAZIO2)) return;
         this.nasceu[j] = this.t;
         if (x >= 0 && x < REDEMOINHO) {
           const alvo = x * Math.PI / 2;
           let d = (alvo - this.giro[j]) % (Math.PI * 2);
           if (d > Math.PI) d -= Math.PI * 2;
           if (d < -Math.PI) d += Math.PI * 2;
-          this.giro[j] = this.antes?.v[j] >= 0 ? alvo - d : alvo - 1.2;
+          this.giro[j] = ((_b = this.antes) == null ? void 0 : _b.v[j]) >= 0 ? alvo - d : alvo - 1.2;
         }
       });
       if (this.festa === void 0) {
@@ -1377,9 +1410,10 @@ body {
       for (const k of lista) this.texto("↑→↓←●"[k], x + c * lugar[k][0], y + c * lugar[k][1], c * 0.34, "#0d5265", null, 0, 700);
     }
     marcaPista(j) {
+      var _a2;
       const p = this.nivel.pistas[j];
       if (p === void 0) return;
-      const { g, c, e } = this, { x, y } = this.casa(j), est = e.estados[j], h = Math.max(20, c * 0.34), w = p === CICLO ? h * 1.25 : h * (p > 9 ? 1.25 : 1), foco = e.foco?.pistas.includes(j);
+      const { g, c, e } = this, { x, y } = this.casa(j), est = e.estados[j], h = Math.max(20, c * 0.34), w = p === CICLO ? h * 1.25 : h * (p > 9 ? 1.25 : 1), foco = (_a2 = e.foco) == null ? void 0 : _a2.pistas.includes(j);
       this.caixa(x - c * 0.01, y - c * 0.01, w, h, [c * 0.13, 0, c * 0.13, 0]);
       g.fillStyle = est === "erro" ? "#d8361f" : est === "ok" ? "#0a3a4a" : "#fffdf4";
       g.fill();
@@ -1389,6 +1423,7 @@ body {
       this.texto(p === CICLO ? "∞" : p, x + w / 2 - c * 0.01, y + h * 0.53, h * (p === CICLO ? 0.95 : 0.74), est === "aberta" ? "#0b3b4b" : "#fff", null, 0, 700);
     }
     contornos() {
+      var _a2;
       const { g, c, e, t } = this, um = (j, cor, l) => {
         const q = this.casa(j);
         g.strokeStyle = cor;
@@ -1396,7 +1431,7 @@ body {
         this.caixa(q.x + 1.5, q.y + 1.5, c - 3, c - 3, c * 0.12);
         g.stroke();
       };
-      for (const j of e.foco?.casas ?? []) um(j, e.foco.erro ? "#d8361f" : `rgba(255,210,63,${this.calmo ? 1 : 0.6 + 0.4 * Math.sin(t * 5)})`, 5);
+      for (const j of ((_a2 = e.foco) == null ? void 0 : _a2.casas) ?? []) um(j, e.foco.erro ? "#d8361f" : `rgba(255,210,63,${this.calmo ? 1 : 0.6 + 0.4 * Math.sin(t * 5)})`, 5);
       if (e.sel >= 0) {
         um(e.sel, "rgba(6,40,52,.6)", 6);
         um(e.sel, "#fff", 3);

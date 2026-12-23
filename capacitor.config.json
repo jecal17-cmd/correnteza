@@ -1,0 +1,17 @@
+{
+  "appId": "com.bentevi.correnteza",
+  "appName": "Correnteza",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#96D4D6",
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "style": "LIGHT"
+    }
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
