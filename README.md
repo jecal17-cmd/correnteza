@@ -1,0 +1,75 @@
+# Correnteza
+
+Descubra as setas da corrente e leve o barquinho até a saída.
+
+Protótipo jogável de um quebra-cabeça de lógica da Bentevi Apps. Regra fixa, dedução pura, sem chute: todo tabuleiro tem uma única solução.
+
+![Tela inicial e partida](docs/telas/telas.png)
+
+![Animação do jogo](docs/telas/animacao.gif)
+
+## Como se joga
+
+1. Cada linha e cada coluna tem uma seta de cada direção, sem repetir. No 5×5 há também um redemoinho por linha e coluna.
+2. A pista diz quantas setas o barco segue, a partir dali, até sair do tabuleiro ou cair num redemoinho.
+3. Pista ∞: o barco gira para sempre. Pista 0: a própria casa é o redemoinho.
+
+O protótipo tem 24 níveis em 3 capítulos (4×4 e 5×5) e 60 desafios do dia. Há dica em dois toques (o primeiro mostra onde olhar, o segundo preenche), desfazer, anotações, som e salvamento automático no aparelho.
+
+## Abrir agora
+
+Baixe `dist/index.html` e abra com dois cliques. É um arquivo só, com imagens e fontes dentro, e funciona sem internet.
+
+## Mexer no código
+
+Precisa do [Node.js](https://nodejs.org) 22 ou mais novo.
+
+```bash
+npm install
+npm run dev      # abre em http://localhost:8000 e remonta a cada mudança; recarregue a página
+npm run build    # gera dist/index.html
+npm test         # confere regras, níveis e solução única
+```
+
+## Onde fica cada coisa
+
+```
+index.html             estrutura das telas
+src/
+  jogo.js              ponto de partida: capítulos, lições, teclas, sons, demonstração
+  textos.js            nome, chamada e regras exibidas
+  tema.css             cores e fontes
+  regras.js            as regras do jogo, sem nada de tela
+  visual.js            desenho e animação do tabuleiro (canvas)
+  niveis.js            níveis gerados; não edite à mão
+  base.js              telas, partida, dica, desfazer, salvamento
+  quadro.js som.js estilo.css
+tools/
+  montar.mjs           junta tudo em dist/index.html
+  gerar_niveis.py      gera e gradua os níveis
+  recortar.py          recorta a folha de sprites
+tests/                 testes automáticos
+arte/                  imagens originais do Gemini
+docs/                  produto, regras e níveis, arte, próximos passos
+```
+
+## Mudanças comuns
+
+| Quero mudar | Onde |
+|---|---|
+| Cores e fontes | src/tema.css |
+| Textos das regras e nome | src/textos.js |
+| Lições e nomes dos capítulos | src/jogo.js |
+| Velocidade do barco | `PASSO` em src/visual.js |
+| Desenho da seta | `SETA` em src/visual.js |
+| Cores do papel picado | `PAPEL` em src/visual.js |
+
+## Documentação
+
+- [Produto](docs/produto.md): para quem é, mercado, dinheiro, métricas e riscos
+- [Regras e níveis](docs/regras-e-niveis.md): regra formal, raciocínios e como a dificuldade é medida
+- [Arte](docs/arte.md): pedidos feitos ao Gemini e recorte
+- [Próximos passos](docs/proximos-passos.md)
+- [CLAUDE.md](CLAUDE.md): contexto para continuar o projeto no Claude Code
+
+O código está visível, mas sem licença aberta: todos os direitos reservados. As fontes são livres (SIL Open Font License).
