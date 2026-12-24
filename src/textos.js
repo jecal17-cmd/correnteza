@@ -10,5 +10,6 @@ export const TEXTOS = {
     "No tabuleiro de 5, entra também um redemoinho por linha e coluna.",
     "A pista diz quantas setas o barco segue até sair ou cair no redemoinho.",
     "A pista ∞ quer dizer que ele gira para sempre. A pista 0 é o próprio redemoinho.",
+    "Nunca é preciso chutar: sempre há uma casa que dá para decidir. A Dica mostra qual e por quê.",
   ],
 };

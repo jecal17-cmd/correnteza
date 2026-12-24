@@ -52,7 +52,7 @@ export class Visual extends Quadro {
     }
   }
   animar(j) {
-    this.viagens = this.e.sel === j && this.e.v[j] !== VAZIO ? [{ de: j, t0: this.t + 0.15, conta: true, ...navegar(this.n, this.e.v, j) }] : [];
+    this.viagens = this.e.sel === j && this.e.v[j] !== VAZIO ? [{ de: j, t0: this.t + 0.15, conta: this.nivel.pistas[j] !== undefined || !Object.keys(this.nivel.pistas).length, ...navegar(this.n, this.e.v, j) }] : [];
   }
   vitoria() {
     this.festa = this.t;
@@ -141,6 +141,8 @@ export class Visual extends Quadro {
   }
 
   marcaPista(j) {
+    const r = this.casa(j);
+    this.cadeado(j, r.x + this.c * 0.17, r.y + this.c * 0.82, this.c * 0.2);
     const p = this.nivel.pistas[j];
     if (p === undefined) return;
     const { g, c, e } = this, { x, y } = this.casa(j), est = e.estados[j], h = Math.max(20, c * 0.34), w = p === CICLO ? h * 1.25 : h * (p > 9 ? 1.25 : 1), foco = e.foco?.pistas.includes(j);

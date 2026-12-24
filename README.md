@@ -14,7 +14,7 @@ Protótipo jogável de um quebra-cabeça de lógica da Bentevi Apps. Regra fixa,
 2. A pista diz quantas setas o barco segue, a partir dali, até sair do tabuleiro ou cair num redemoinho.
 3. Pista ∞: o barco gira para sempre. Pista 0: a própria casa é o redemoinho.
 
-O protótipo tem 24 níveis em 3 capítulos (4×4 e 5×5) e 60 desafios do dia. Há dica em dois toques (o primeiro mostra onde olhar, o segundo preenche), desfazer, anotações, som e salvamento automático no aparelho.
+O protótipo tem 24 níveis em 3 capítulos (4×4 e 5×5) e 60 desafios do dia. Nenhum nível exige chute. A dica mostra onde olhar, explica por que cada opção cai e só então preenche. Há também desfazer, anotações, som e salvamento automático no aparelho.
 
 Na primeira partida, o jogo ensina jogando: 4 aulas básicas e 3 mais adiante (anotar, redemoinho e cruzar duas pistas). Dá para pular, e o botão **Como jogar** reabre qualquer aula.
 
@@ -32,7 +32,7 @@ Precisa do [Node.js](https://nodejs.org) 22 ou mais novo.
 npm install
 npm run dev      # abre em http://localhost:8000 e remonta a cada mudança; recarregue a página
 npm run build    # gera dist/index.html
-npm test         # confere regras, níveis, solução única e tutorial
+npm test         # confere regras, solução única, tutorial e que nenhum nível exige chute
 ```
 
 ## Onde fica cada coisa
@@ -51,14 +51,16 @@ src/
   niveis.js            níveis gerados; não edite à mão
   base.js              telas, partida, desfazer, salvamento
   tutorial.js          conduz as aulas
+  logica.js            por que cada opção não serve: a dica e a prova de que não há chute
+  deducao.js           parte comum da lógica
   tabuleiro.js         casas, teclas e escolha da dica, usados pela partida e pelo tutorial
   abertura.js          liga a cena ao cenário da tela inicial
   quadro.js som.js estilo.css
 tools/
   montar.mjs           junta tudo em dist/index.html (ou em www/, para o app)
   gerar_niveis.py      gera e gradua os níveis
-  suavizar.mjs         põe pistas a mais nos primeiros capítulos
-  gente.mjs            resolve como um iniciante; é a régua do suavizar.mjs
+  plano.mjs            medida de cada nível: casas prontas, raciocínio permitido, folga
+  ajustar.mjs          escolhe as pistas que seguem o plano sem exigir chute
   recortar.py          recorta a folha de sprites
   icones_android.py    ícone do app
   testar_apk.mjs       instala o APK por cima do anterior, faz o tutorial e joga uma partida

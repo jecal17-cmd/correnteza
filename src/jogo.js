@@ -2,6 +2,7 @@
 import { AULAS } from "./aulas.js";
 import { iniciar } from "./base.js";
 import { cena } from "./cena.js";
+import * as logica from "./logica.js";
 import { NIVEIS, DIARIOS } from "./niveis.js";
 import * as regras from "./regras.js";
 import { SETA, Visual, img, pronto } from "./visual.js";
@@ -11,24 +12,25 @@ const NOMES = ["para cima", "para a direita", "para baixo", "para a esquerda", "
 
 iniciar({
   id: "correnteza",
-  NIVEIS, DIARIOS, AULAS, regras, Visual, cena,
+  NIVEIS, DIARIOS, AULAS, regras, logica, Visual, cena,
   pronto: Promise.all([pronto, fontes]),
   anota: true,
   capitulos: [
     { nome: "Riacho", de: 0, ate: 7, texto: "Quatro direções, uma de cada por linha e coluna." },
-    { nome: "Rio", de: 8, ate: 15, texto: "O redemoinho entra em cena e os caminhos se alongam." },
-    { nome: "Mar aberto", de: 16, ate: 23, texto: "Uma pista só não decide nada: cruze duas correntes." },
+    { nome: "Rio", de: 8, ate: 15, texto: "O redemoinho entra em cena. No começo, parte do rio já vem pronta." },
+    { nome: "Mar aberto", de: 16, ate: 23, texto: "Às vezes uma pista só não decide: junte duas." },
   ],
   licoes: {
-    0: "Comece pela pista 1: a seta dali já aponta para fora do tabuleiro.",
+    0: "Comece pela casa em destaque. Se travar, toque em Dica: ela mostra o porquê.",
     1: "A pista ∞ nunca sai. Se a seta apontasse para fora, sairia, então essa direção está descartada.",
-    2: "Preencha uma casa e toque nela: o barquinho mostra o caminho e conta os passos.",
+    2: "Preencha uma casa com pista e toque nela: o barquinho mostra o caminho e conta as setas.",
     3: "A pista vale 1 a mais que a da casa para onde a seta aponta.",
-    8: "Agora há um redemoinho por linha e coluna. Cair nele também encerra o caminho.",
-    16: "Daqui em diante, compare pistas vizinhas: elas podem estar no mesmo caminho.",
+    8: "Ache primeiro os redemoinhos: há um por linha e um por coluna.",
+    10: "Em vez de perguntar o que vai na casa, pergunte: onde cabe o redemoinho desta linha?",
+    16: "Daqui em diante, às vezes uma pista só não basta. Procure duas perto da mesma casa.",
   },
   textos: {
-    comeco: "Toque numa casa e escolha a direção.",
+    comeco: "Toque numa casa vazia e escolha a direção. As que têm cadeado já vêm prontas.",
     repetida: "Direção repetida na linha ou na coluna.",
     fixa: "Esta casa não muda.",
     fim: "Todos os barcos chegaram aonde deviam.",
@@ -38,11 +40,16 @@ iniciar({
     ...(n > 4 ? [{ v: 4, nome: "Redemoinho", html: `<img src="${img.redemoinho.src}" alt="">` }] : []),
   ],
   atalho: (tecla, n) => { const v = "wdsar".indexOf(tecla.toLowerCase()); return v >= 0 && v < Math.max(4, n) && (v < 4 || n > 4) ? v : undefined; },
+  palavras: { pista: "a pista", pistas: "as pistas", peca: (v) => (v === 4 ? "o redemoinho" : `a seta ${NOMES[v]}`) },
   pistaTexto: (p) => (p === regras.CICLO ? "∞" : String(p)),
   valorTexto: (v) => (v === 4 ? "redemoinho" : "seta " + NOMES[v]),
   lerCasa(nivel, v, j) {
     const p = nivel.pistas[j];
-    if (p === undefined) return "";
+    if (p === undefined) {                                  // sem número: só importa se uma pista já chega até aqui
+      const k = v[j] === regras.VAZIO ? logica.valores(nivel, v).get(j)?.vale : undefined;
+      if (k === undefined) return "Nenhuma pista passa por aqui agora. O barco é livre: só não repita na linha nem na coluna.";
+      return k === regras.CICLO ? "Um caminho ∞ chega até aqui: o barco não pode sair nem afundar." : k === 0 ? "Uma pista acaba exatamente aqui: é o lugar de um redemoinho." : `O caminho de uma pista chega até aqui e ainda precisa de ${k === 1 ? "1 seta" : k + " setas"}.`;
+    }
     if (p === regras.CICLO) return "Pista ∞: quem parte daqui nunca sai do tabuleiro.";
     if (p === 0) return "Pista 0: aqui fica um redemoinho.";
     if (p === 1) return `Pista 1: uma seta só e o barco já sai${nivel.n > 4 ? " ou cai no redemoinho" : ""}.`;

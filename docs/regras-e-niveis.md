@@ -15,27 +15,44 @@
 | Ciclo | Pista ∞ proíbe apontar para fora, para redemoinho e para qualquer casa com número. |
 | Contagem inversa | Pista alta longe da borda desenha o caminho quase inteiro. |
 
-## Como a dificuldade é medida
+## Nenhum nível exige chute
 
-O gerador resolve cada tabuleiro como uma pessoa resolveria: tenta avançar com uma pista por vez, somada às linhas e colunas. Só quando isso não rende nada ele cruza duas, e depois três. O maior número de pistas cruzadas de uma vez é o **grau** do nível; a quantidade de avanços é o número de **passos**. Dentro do capítulo, os níveis vão do menor para o maior número de passos.
+A garantia do jogo: **em qualquer momento da partida existe pelo menos uma casa que se decide pelo que está à vista**. Não é preciso supor um valor para ver no que dá, nem guardar possibilidades de cabeça.
 
-| Capítulo | Níveis | Tabuleiro | Grau |
-|---|---|---|---|
-| Riacho | 1 a 8 | 4×4 | 1 |
-| Rio | 9 a 16 | 5×5 | 1 |
-| Mar aberto | 17 a 24 | 5×5 | 2 |
+Isso é verificado por `src/logica.js`, que só aceita uma jogada quando todas as outras opções caem por um motivo que cabe numa frase. São quatro raciocínios, do mais simples ao mais trabalhoso:
 
-## Começo suave
+| Técnica | Raciocínio | Motivo |
+|---|---|---|
+| 1 | Linha e coluna | A seta é a única que ainda não apareceu na linha nem na coluna da casa. |
+| 2 | Seguir uma pista | As outras setas fariam o barco andar de mais ou de menos. |
+| 3 | Só cabe aqui | Nas outras casas da linha ou da coluna, essa seta (ou o redemoinho) não serve. |
+| 4 | Juntar pistas | Uma pista elimina umas setas, outra elimina o resto. |
 
-O gerador enxerga de uma vez todas as consequências de uma pista. Gente não: um nível de grau 1 com poucas pistas obrigava a imaginar o tabuleiro inteiro. No nível 6, por exemplo, havia uma pista só, um 7, para 16 casas; agora são cinco.
+O mesmo arquivo escreve as dicas do jogo. Por isso a dica explica o porquê em qualquer ponto da partida, e não só na ordem em que o programa resolveria.
 
-Por isso, `tools/suavizar.mjs` passa pelos capítulos de uma pista por vez (Riacho e Rio, níveis 1 a 16) com um segundo resolvedor, `tools/gente.mjs`, que segue as setas já conhecidas a partir de uma pista e pergunta para onde pode ir a próxima. Enquanto ele trava, entra mais uma pista. Os quatro primeiros níveis ganham ainda uma pista de folga. A solução não muda, e as dicas passam a seguir a ordem desse raciocínio. `npm test` confere que todos esses níveis saem assim.
+`npm test` confere, em todos os níveis e desafios do dia, que:
+
+- o tabuleiro sai do começo ao fim só com essas jogadas;
+- em momentos sorteados da partida sempre há uma jogada com motivo, e ela está certa;
+- nenhum motivo descarta a resposta certa.
+
+Antes da versão 0.3.0 não era assim. O gerador media a dificuldade enxergando de uma vez todas as consequências de uma pista, coisa que gente não faz. Pela régua nova, só 16 dos 24 níveis e nenhum desafio do dia passavam. No nível 17 havia três pistas para 25 casas.
+
+## Como a dificuldade cresce
+
+`tools/plano.mjs` define a medida de cada nível, e `tools/ajustar.mjs` procura as pistas e as casas prontas que chegam mais perto dela:
+
+- **Casas prontas:** mais no começo do capítulo, menos no fim. Aparecem com um cadeado.
+- **Teto:** o raciocínio mais difícil que o nível pode pedir.
+- **Treino:** o raciocínio que o nível precisa pedir ao menos uma vez.
+- **Aperto:** em quantos momentos pode haver um lugar só para olhar.
+- **Peso das pistas:** parte das jogadas tem de depender de pista, para o jogo não virar só "não repita".
+
+A solução de cada nível nunca muda, então quem tem partida salva continua de onde parou. Os campos `tecnica`, `passos` e `aperto` de cada nível guardam o que saiu.
 
 ## Tutorial
 
 As aulas ficam em `src/aulas.js`. Cada uma ensina uma dedução num tabuleiro pequeno, na ordem em que o jogo precisa dela. `npm test` confere, contra todos os tabuleiros possíveis, que cada resposta pedida é a única que serve com o que está à vista, e que as aulas de cruzamento precisam mesmo das duas pistas.
-
-Limite da medida nos outros capítulos: o programa enxerga todas as consequências de uma pista de uma vez, e gente não. Dois níveis de mesmo grau podem parecer bem diferentes para quem joga.
 
 ## Garantia de solução única
 
@@ -46,8 +63,8 @@ O gerador compara o tabuleiro com todos os possíveis. Depois, `npm test` confer
 ```bash
 pip install numpy
 python3 tools/gerar_niveis.py src/niveis.js
-node tools/suavizar.mjs
+node tools/ajustar.mjs
 npm test
 ```
 
-Para outra leva, troque a semente em `random.Random(2026)`. Para mudar a quantidade ou o grau, altere as linhas `c1`, `c2`, `c3` no fim do arquivo.
+Para outra leva, troque a semente em `random.Random(2026)`. Para mudar a medida dos níveis, altere `tools/plano.mjs`. Para mudar a quantidade, altere as linhas `c1`, `c2`, `c3` no fim do arquivo.

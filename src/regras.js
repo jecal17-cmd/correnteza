@@ -7,14 +7,17 @@ export function proxima(n, j, seta) {
   return r >= 0 && r < n && c >= 0 && c < n ? r * n + c : -1;
 }
 
-export function linhaColuna(n, j) {
+// Guarda o resultado de uma função de (n, j): a vizinhança de cada casa é pedida milhares de vezes por dica.
+const guardar = (f) => { const g = []; return (n, j) => (g[n * 64 + j] ??= f(n, j)); };
+
+export const linhaColuna = guardar((n, j) => {
   const r = Math.floor(j / n), c = j % n, s = [];
   for (let k = 0; k < n; k++) {
     if (k !== c) s.push(r * n + k);
     if (k !== r) s.push(k * n + c);
   }
   return s;
-}
+});
 
 // Segue as setas a partir de `j`. fim: "sai", "redemoinho", "ciclo" ou "aberto" (parou numa casa vazia).
 export function navegar(n, v, j) {
@@ -46,4 +49,5 @@ export function conferir({ n, pistas }, v) {
   return { repetidas, estados, completo, ok: completo && !repetidas.size && Object.values(estados).every((e) => e === "ok") };
 }
 
-export const editavel = () => true;
+// Casa que já vem pronta no começo do nível não muda.
+export const editavel = ({ dadas }, j) => !dadas?.includes(j);

@@ -1,7 +1,7 @@
 // Aulas do tutorial: tabuleiros e falas. Não importa nada, para os testes lerem direto.
 //
 // Cada aula: id, nome, resumo, `antes` (0 = básica, antes da primeira partida; N = aparece antes do nível N + 1),
-// `nivel` (n, pistas, solucao, dicas), `v` (como o tabuleiro começa, -1 é vazio) e `passos`. Tipos de passo:
+// `nivel` (n, pistas, solucao), `v` (como o tabuleiro começa, -1 é vazio) e `passos`. Tipos de passo:
 //   toque: casa                    a pessoa toca na casa marcada (com `procure`, ela precisa achar a casa sozinha)
 //   ponha: [casa, valor]           escolhe o valor da casa; `erros` explica cada engano, com um `exemplo` de tabuleiro se ajudar
 //   conta: [casa, opções, certa]   prevê um número
@@ -32,6 +32,8 @@ export const AULAS = [
     passos: [
       { fala: "Cada linha tem as quatro direções, sem repetir. Qual falta aqui?", ponha: [2, 3], casas: [0, 1, 3], anima: -1, certo: "Faltava a seta para a esquerda." },
       { fala: "Nas colunas vale a mesma regra. E aqui?", ponha: [12, 1], casas: [0, 4, 8], anima: -1, certo: "Faltava a seta para a direita." },
+      { fala: "Cruze: à linha faltam para cima e para baixo. À coluna, para cima e para a esquerda.", ponha: [5, 0], casas: [4, 6, 7, 1, 9, 13], anima: -1,
+        v: [0, 1, 3, 2, 3, -1, -1, 1, 2, -1, -1, -1, 1, 2, -1, -1], certo: "Casa sem pista se decide assim: cruzando linha e coluna. O caminho do barco não importa." },
     ],
   },
   {
@@ -50,8 +52,7 @@ export const AULAS = [
   },
   {
     id: "vez", antes: 0, nome: "Sua vez", resumo: "Metade do rio já está pronta",
-    nivel: { n: 4, pistas: { 4: 1, 5: 255, 10: 3, 15: 1 }, solucao: [1, 2, 0, 3, 3, 0, 2, 1, 2, 3, 1, 0, 0, 1, 3, 2],
-      dicas: [[4, [4]], [15, [15]], [12, []], [5, [5]], [9, []], [7, []], [6, []], [10, []], [11, []]] },
+    nivel: { n: 4, pistas: { 4: 1, 5: 255, 10: 3, 15: 1 }, solucao: [1, 2, 0, 3, 3, 0, 2, 1, 2, 3, 1, 0, 0, 1, 3, 2] },
     v: [1, 2, 0, 3, -1, -1, -1, -1, 2, -1, -1, -1, -1, 1, 3, -1],
     passos: [
       { fala: "Agora é com você. Metade já está pronta. Comece pelas pistas 1.", livre: true, certo: "Você já sabe jogar. Agora, o tabuleiro inteiro." },
@@ -79,6 +80,8 @@ export const AULAS = [
       { fala: "Pista 1, mas longe da borda. Para onde esta seta aponta?", ponha: [8, 3], pistas: [8], so: [7, 8],
         errado: "Por ali o barco nem sai nem afunda.", certo: "Direto para o redemoinho." },
       { fala: "Solte o barco aqui e conte as setas.", toque: 17, tempo: 2600, certo: "4 setas até afundar. Por isso a pista é 4." },
+      { fala: "Ache sempre os redemoinhos primeiro: um por linha e coluna. Onde fica o que falta?", toque: 23, procure: true,
+        v: [-1, -1, -1, -1, 4, -1, -1, 4, 3, -1, 4, -1, 1, 0, -1, -1, 4, 0, -1, -1, -1, -1, -1, -1, -1], errado: "Essa linha ou coluna já tem o dela.", certo: "Sem ver número nenhum, só pela linha e pela coluna." },
     ],
   },
   {

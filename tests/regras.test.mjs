@@ -6,9 +6,9 @@ import { conferir, estadoPista, linhaColuna, navegar, CICLO, VAZIO } from "../sr
 const VALORES = (n) => (n > 4 ? [0, 1, 2, 3, 4] : [0, 1, 2, 3]);
 const cabe = () => true;
 
-// Conta soluções (para em 2) tentando valor por valor, a casa com menos opções primeiro.
+// Parte das casas prontas. Conta soluções (para em 2) tentando valor por valor, a casa com menos opções primeiro.
 function contar(nivel) {
-  const { n, pistas } = nivel, v = Array(n * n).fill(VAZIO), ps = Object.entries(pistas).map(([j, p]) => [+j, p]);
+  const { n, pistas } = nivel, v = nivel.solucao.map((x, j) => (nivel.dadas.includes(j) ? x : VAZIO)), ps = Object.entries(pistas).map(([j, p]) => [+j, p]);
   let achou = 0;
   const livre = (j) => { const u = new Set(linhaColuna(n, j).map((k) => v[k])); return VALORES(n).filter((x) => !u.has(x)); };
   (function rec(falta) {
@@ -21,7 +21,7 @@ function contar(nivel) {
       if (ps.every(([j, p]) => estadoPista(n, v, j, p) !== "erro" && cabe(n, v, j, p))) rec(falta - 1);
       v[casa] = VAZIO;
     }
-  })(n * n);
+  })(v.filter((x) => x === VAZIO).length);
   return achou;
 }
 
@@ -40,13 +40,6 @@ test("toda solução gravada passa nas regras", () => {
 
 test("cada nível tem uma única solução (busca independente do gerador)", () => {
   for (const [nome, nivel] of TODOS) assert.equal(contar(nivel), 1, nome);
-});
-
-test("as dicas apontam casas e pistas que existem", () => {
-  for (const [nome, nivel] of TODOS) for (const [casa, pistas] of nivel.dicas) {
-    assert.ok(casa >= 0 && casa < nivel.n ** 2, nome);
-    for (const p of pistas) assert.ok(nivel.pistas[p] !== undefined, nome);
-  }
 });
 
 test("nenhum nível se repete", () => {
