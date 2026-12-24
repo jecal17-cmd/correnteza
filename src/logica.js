@@ -4,7 +4,6 @@
 import { jogadasLatinas, repetida } from "./deducao.js";
 import { CICLO, proxima, REDEMOINHO, VAZIO } from "./regras.js";
 
-const conta = (p) => (p === CICLO ? "∞" : p);
 const setas = (k) => (k === 1 ? "1 seta" : `${k} setas`);
 
 // Segue o que já está colocado a partir de `j`: até onde vai, quantas setas andou e se acabou.
@@ -46,7 +45,7 @@ function criarMotivo(nivel, v) {
     const b = proxima(n, j, x);
     if (b < 0) return p === 1 ? null : nao(`sai com 1 seta, e a casa ${quer}`);
     const falta = p === CICLO ? CICLO : p - 1, q = vale.get(b)?.vale;
-    if (q !== undefined) return q === falta ? null : nao(q === CICLO ? `entra num caminho ∞, e a casa ${quer}` : p === CICLO ? `leva a uma casa que vale ${q}: a viagem acabaria` : `leva a uma casa que vale ${q}, e lá precisa valer ${falta}`);
+    if (q !== undefined) return q === falta ? null : nao(q === CICLO ? `entra num caminho ∞, e a casa ${quer}` : p === CICLO ? `leva a uma casa que vale ${q}: a viagem acabaria` : `leva a uma casa que vale ${q}: daria ${setas(q + 1)}, e a casa ${quer}`);
     const w = [...v];
     w[j] = x;
     const c = seguir(n, w, b), andou = c.casas.length + 1;
@@ -55,10 +54,10 @@ function criarMotivo(nivel, v) {
     // o caminho para numa casa vazia, que precisaria valer o que falta
     if (p === CICLO) return null;
     const u = c.em, resto = p - andou, dela = vale.get(u)?.vale;
-    if (dela !== undefined) return dela === resto ? null : nao(`leva a uma casa que vale ${conta(dela)}, e lá precisa valer ${resto}`);
+    if (dela !== undefined) return dela === resto ? null : nao(dela === CICLO ? `entra num caminho ∞, e a casa ${quer}` : `leva a uma casa que vale ${dela}: daria ${setas(andou + dela)}, e a casa ${quer}`);
     if (resto < 0) return nao(`já passa de ${setas(p)}`);
-    if (resto === 0) return podeSerRedemoinho(u, w) ? null : nao("depois dela teria de haver um redemoinho, e ali não cabe");
-    if (resto === 1 && ![0, 1, 2, 3].some((d) => repetida(n, w, u, d) === undefined && (proxima(n, u, d) < 0 || w[proxima(n, u, d)] === REDEMOINHO || podeSerRedemoinho(proxima(n, u, d), w)))) return nao("a casa seguinte teria de valer 1, e dali o barco não sai nem afunda");
+    if (resto === 0) return podeSerRedemoinho(u, w) ? null : nao(n < 5 ? `ainda não sai do tabuleiro: daria mais de ${setas(p)}` : "depois dela teria de haver um redemoinho, e ali não cabe");
+    if (resto === 1 && ![0, 1, 2, 3].some((d) => repetida(n, w, u, d) === undefined && (proxima(n, u, d) < 0 || w[proxima(n, u, d)] === REDEMOINHO || podeSerRedemoinho(proxima(n, u, d), w)))) return nao(`a casa seguinte teria de valer 1, e dali o barco não sai${n < 5 ? "" : " nem afunda"}`);
     return null;
   };
   function podeSerRedemoinho(u, w) { return n === 5 && w[u] === VAZIO && !(vale.get(u)?.vale > 0) && repetida(n, w, u, REDEMOINHO) === undefined; }

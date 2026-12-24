@@ -48,7 +48,8 @@ iniciar({
     if (p === undefined) {                                  // sem número: só importa se uma pista já chega até aqui
       const k = v[j] === regras.VAZIO ? logica.valores(nivel, v).get(j)?.vale : undefined;
       if (k === undefined) return "Nenhuma pista passa por aqui agora. O barco é livre: só não repita na linha nem na coluna.";
-      return k === regras.CICLO ? "Um caminho ∞ chega até aqui: o barco não pode sair nem afundar." : k === 0 ? "Uma pista acaba exatamente aqui: é o lugar de um redemoinho." : `O caminho de uma pista chega até aqui e ainda precisa de ${k === 1 ? "1 seta" : k + " setas"}.`;
+      if (k !== regras.CICLO && (k < 0 || (k === 0 && nivel.n < 5))) return "O barco chega aqui já com mais setas do que a pista manda: confira o caminho.";
+      return k === regras.CICLO ? `Um caminho ∞ chega até aqui: o barco não pode sair${nivel.n > 4 ? " nem afundar" : ""}.` : k === 0 ? "Uma pista acaba exatamente aqui: é o lugar de um redemoinho." : `O caminho de uma pista chega até aqui e ainda precisa de ${k === 1 ? "1 seta" : k + " setas"}.`;
     }
     if (p === regras.CICLO) return "Pista ∞: quem parte daqui nunca sai do tabuleiro.";
     if (p === 0) return "Pista 0: aqui fica um redemoinho.";

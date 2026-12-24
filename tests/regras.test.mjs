@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { motivos } from "../src/logica.js";
 import { DIARIOS, NIVEIS } from "../src/niveis.js";
 import { conferir, estadoPista, linhaColuna, navegar, CICLO, VAZIO } from "../src/regras.js";
 
@@ -44,4 +45,18 @@ test("cada nível tem uma única solução (busca independente do gerador)", () 
 
 test("nenhum nível se repete", () => {
   assert.equal(new Set(TODOS.map(([, v]) => JSON.stringify([v.pistas, v.solucao]))).size, TODOS.length);
+});
+
+test("nenhum motivo pede valor zero ou negativo", () => {
+  for (const [nome, nivel] of TODOS) for (let vez = 0; vez < 10; vez++) {
+    const v = nivel.solucao.map((x, j) => (nivel.dadas.includes(j) || Math.random() < vez / 14 ? x : VAZIO)), porque = motivos(nivel, v);
+    for (let j = 0; j < v.length; j++) if (v[j] === VAZIO) for (const x of VALORES(nivel.n)) assert.doesNotMatch(porque(j, x)?.texto ?? "", /(valer|vale|daria) (-|0 )|undefined|NaN|255/, `${nome}, casa ${j}`);
+  }
+});
+
+test("antes do 5×5, nenhum motivo de dica fala em redemoinho", () => {
+  for (const [nome, nivel] of TODOS.filter(([, x]) => x.n < 5)) for (let vez = 0; vez < 30; vez++) {
+    const v = nivel.solucao.map((x, j) => (nivel.dadas.includes(j) || Math.random() < vez / 40 ? x : VAZIO)), porque = motivos(nivel, v);
+    for (let j = 0; j < v.length; j++) if (v[j] === VAZIO) for (const x of VALORES(nivel.n)) assert.doesNotMatch(porque(j, x)?.texto ?? "", /redemoinho|afund/, `${nome}, casa ${j}`);
+  }
 });

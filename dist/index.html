@@ -2623,7 +2623,6 @@ body {
     motivos: () => motivos,
     valores: () => valores
   });
-  var conta = (p) => p === CICLO ? "∞" : p;
   var setas = (k) => k === 1 ? "1 seta" : `${k} setas`;
   function seguir(n, v, j) {
     const casas = [];
@@ -2662,7 +2661,7 @@ body {
       const b = proxima(n, j, x);
       if (b < 0) return p === 1 ? null : nao(`sai com 1 seta, e a casa ${quer}`);
       const falta = p === CICLO ? CICLO : p - 1, q = (_a2 = vale.get(b)) == null ? void 0 : _a2.vale;
-      if (q !== void 0) return q === falta ? null : nao(q === CICLO ? `entra num caminho ∞, e a casa ${quer}` : p === CICLO ? `leva a uma casa que vale ${q}: a viagem acabaria` : `leva a uma casa que vale ${q}, e lá precisa valer ${falta}`);
+      if (q !== void 0) return q === falta ? null : nao(q === CICLO ? `entra num caminho ∞, e a casa ${quer}` : p === CICLO ? `leva a uma casa que vale ${q}: a viagem acabaria` : `leva a uma casa que vale ${q}: daria ${setas(q + 1)}, e a casa ${quer}`);
       const w = [...v];
       w[j] = x;
       const c = seguir(n, w, b), andou = c.casas.length + 1;
@@ -2670,10 +2669,10 @@ body {
       if (c.fim !== "vazia") return andou === p ? null : nao(`${c.fim === "sai" ? "sai" : "cai no redemoinho"} com ${setas(andou)}, e a casa ${quer}`);
       if (p === CICLO) return null;
       const u = c.em, resto = p - andou, dela = (_b = vale.get(u)) == null ? void 0 : _b.vale;
-      if (dela !== void 0) return dela === resto ? null : nao(`leva a uma casa que vale ${conta(dela)}, e lá precisa valer ${resto}`);
+      if (dela !== void 0) return dela === resto ? null : nao(dela === CICLO ? `entra num caminho ∞, e a casa ${quer}` : `leva a uma casa que vale ${dela}: daria ${setas(andou + dela)}, e a casa ${quer}`);
       if (resto < 0) return nao(`já passa de ${setas(p)}`);
-      if (resto === 0) return podeSerRedemoinho(u, w) ? null : nao("depois dela teria de haver um redemoinho, e ali não cabe");
-      if (resto === 1 && ![0, 1, 2, 3].some((d) => repetida(n, w, u, d) === void 0 && (proxima(n, u, d) < 0 || w[proxima(n, u, d)] === REDEMOINHO || podeSerRedemoinho(proxima(n, u, d), w)))) return nao("a casa seguinte teria de valer 1, e dali o barco não sai nem afunda");
+      if (resto === 0) return podeSerRedemoinho(u, w) ? null : nao(n < 5 ? `ainda não sai do tabuleiro: daria mais de ${setas(p)}` : "depois dela teria de haver um redemoinho, e ali não cabe");
+      if (resto === 1 && ![0, 1, 2, 3].some((d) => repetida(n, w, u, d) === void 0 && (proxima(n, u, d) < 0 || w[proxima(n, u, d)] === REDEMOINHO || podeSerRedemoinho(proxima(n, u, d), w)))) return nao(`a casa seguinte teria de valer 1, e dali o barco não sai${n < 5 ? "" : " nem afunda"}`);
       return null;
     };
     function podeSerRedemoinho(u, w) {
@@ -2829,7 +2828,8 @@ body {
       if (p === void 0) {
         const k = v[j] === VAZIO ? (_a2 = valores(nivel, v).get(j)) == null ? void 0 : _a2.vale : void 0;
         if (k === void 0) return "Nenhuma pista passa por aqui agora. O barco é livre: só não repita na linha nem na coluna.";
-        return k === CICLO ? "Um caminho ∞ chega até aqui: o barco não pode sair nem afundar." : k === 0 ? "Uma pista acaba exatamente aqui: é o lugar de um redemoinho." : `O caminho de uma pista chega até aqui e ainda precisa de ${k === 1 ? "1 seta" : k + " setas"}.`;
+        if (k !== CICLO && (k < 0 || k === 0 && nivel.n < 5)) return "O barco chega aqui já com mais setas do que a pista manda: confira o caminho.";
+        return k === CICLO ? `Um caminho ∞ chega até aqui: o barco não pode sair${nivel.n > 4 ? " nem afundar" : ""}.` : k === 0 ? "Uma pista acaba exatamente aqui: é o lugar de um redemoinho." : `O caminho de uma pista chega até aqui e ainda precisa de ${k === 1 ? "1 seta" : k + " setas"}.`;
       }
       if (p === CICLO) return "Pista ∞: quem parte daqui nunca sai do tabuleiro.";
       if (p === 0) return "Pista 0: aqui fica um redemoinho.";
