@@ -5,14 +5,15 @@
   --cenario:url("../assets/cenario.jpg"); --veu:rgb(150 212 214/.9); --fundo:#96d4d6;
   --tinta:#08394a; --tinta2:#2c6472; --titulo:#fffdf4; --sombra-titulo:0 2px 0 rgb(8 57 74/.55);
   --acento:#ff7a35; --acento-tinta:#3b1606; --botao2:#fffdf4; --botao2-tinta:#08394a;
+  --trilho:rgb(8 57 74/.2);
   --cartao:#f4fbf8; --casa:#cfe9e7; --feito:#12657a; --feito-tinta:#fff;
   --tecla:#17687b; --tecla-tinta:#fff; --dialogo:#f4fbf8; --ruim:#a8200c; --raio:22px; --marca-raio:50% 0 50% 50%;
 }
 body{font-weight:500}
 #inicio h1{font-size:clamp(44px,15.500vw,72px)}
 #aviso,.botao,.tecla,.ferramenta,.nivel{font-weight:600}
-#teclas.anotando .tecla{background:#cfe9e7}
+.anotando .tecla{background:#cfe9e7!important}
 .seta{width:38px;height:38px;fill:#fffdf4;pointer-events:none}
-#teclas.anotando .seta{fill:#08394a;width:26px;height:26px}
+.anotando .seta{fill:#08394a;width:26px;height:26px}
 .tecla img{animation:gira 6s linear infinite reverse}
 @keyframes gira{to{transform:rotate(1turn)}}

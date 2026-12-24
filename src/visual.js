@@ -127,11 +127,17 @@ export class Visual extends Quadro {
     if (e.repetidas.has(j)) { g.fillStyle = "rgba(224,54,36,.5)"; this.caixa(x + f, y + f, c - 2 * f, c - 2 * f, c * 0.13); g.fill(); }
   }
 
-  notas(j, x, y) {
-    const m = this.e.notas[j], c = this.c;
+  notas(j, x, y) {                          // setas pequenas, cada uma no lado para onde aponta
+    const m = this.e.notas[j], { g, c } = this;
     if (!m) return;
-    const lista = [0, 1, 2, 3, 4].filter((k) => m & (1 << k)), lugar = [[0.6, 0.27], [0.83, 0.56], [0.6, 0.85], [0.37, 0.56], [0.6, 0.56]];
-    for (const k of lista) this.texto("↑→↓←●"[k], x + c * lugar[k][0], y + c * lugar[k][1], c * 0.34, "#0d5265", null, 0, 700);
+    const cx = x + c * 0.55, cy = y + c * 0.57, k = c * 0.0031, longe = c * 0.235;
+    for (let v = 0; v < 4; v++) if (m & (1 << v)) {
+      g.save();
+      g.translate(cx + DX[v] * longe, cy + DY[v] * longe); g.rotate(v * Math.PI / 2); g.scale(k, k);
+      g.fillStyle = "#0d5265"; g.fill(this.forma);
+      g.restore();
+    }
+    if (m & (1 << REDEMOINHO)) this.sprite(img.redemoinho, cx, cy, c * 0.24);
   }
 
   marcaPista(j) {

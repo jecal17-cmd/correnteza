@@ -1,5 +1,7 @@
 // Liga as peças da Correnteza: níveis, regras, visual, textos e sons.
+import { AULAS } from "./aulas.js";
 import { iniciar } from "./base.js";
+import { cena } from "./cena.js";
 import { NIVEIS, DIARIOS } from "./niveis.js";
 import * as regras from "./regras.js";
 import { SETA, Visual, img, pronto } from "./visual.js";
@@ -9,7 +11,7 @@ const NOMES = ["para cima", "para a direita", "para baixo", "para a esquerda", "
 
 iniciar({
   id: "correnteza",
-  NIVEIS, DIARIOS, regras, Visual,
+  NIVEIS, DIARIOS, AULAS, regras, Visual, cena,
   pronto: Promise.all([pronto, fontes]),
   anota: true,
   capitulos: [
