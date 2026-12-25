@@ -34,6 +34,9 @@ export function navegar(n, v, j) {
   return { casas, fim: "sai", passos: casas.length };
 }
 
+// Número que uma pista mostra nesta casa.
+export const valorDaPista = (n, solucao, j) => navegar(n, solucao, j).passos;
+
 export function estadoPista(n, v, j, pista) {
   const r = navegar(n, v, j);
   if (r.fim === "aberto") return r.passos > pista ? "erro" : "aberta";   // já andou mais do que devia

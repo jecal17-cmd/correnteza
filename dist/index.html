@@ -211,6 +211,7 @@ svg.ic {
   display: none;
 }
 #niveis,
+#enigmas,
 #aprender {
   overflow-y: auto;
 }
@@ -237,7 +238,7 @@ svg.ic {
   color: var(--tinta2);
 }
 #lista p {
-  margin: 4px 0 14px;
+  margin: 0 0 12px;
   color: var(--tinta2);
 }
 .bolas {
@@ -259,6 +260,91 @@ svg.ic {
 .nivel.ok {
   background: var(--feito);
   color: var(--feito-tinta);
+}
+.barra {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--trilho);
+  overflow: hidden;
+  margin: 10px 0 8px;
+}
+.barra i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--feito);
+}
+#lista .todos {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 10px;
+  font-size: 16px;
+  background: none;
+  color: var(--tinta);
+  box-shadow: inset 0 0 0 2px var(--trilho);
+}
+.paginas {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  grid-gap: 8px;
+  margin: 10px 0 12px;
+  flex: none;
+}
+.redondo:disabled {
+  opacity: .35;
+}
+.escolha {
+  position: relative;
+}
+.escolha::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  top: 19px;
+  width: 8px;
+  height: 8px;
+  border: solid var(--tinta);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+#bloco {
+  width: 100%;
+  height: 48px;
+  border: 0;
+  border-radius: 24px;
+  padding: 0 40px;
+  background: var(--cartao);
+  color: var(--tinta);
+  font: 700 17px/1 var(--fonte);
+  text-align: center;
+  text-align-last: center;
+  -webkit-appearance: none;
+  appearance: none;
+}
+#bloco:focus {
+  outline: 0;
+}
+#bloco:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 2px;
+}
+#bloco option {
+  background: var(--dialogo);
+  color: var(--tinta);
+}
+#grade {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  background: var(--cartao);
+  border-radius: var(--raio);
+  padding: 10px;
+  margin-bottom: 14px;
+  flex: none;
+}
+#grade .nivel {
+  height: 48px;
+  font-size: 17px;
 }
 #aulas {
   display: grid;
@@ -848,6 +934,16 @@ body {
   <div id="lista"></div>
 </main>
 
+<main id="enigmas" class="tela" hidden>
+  <div class="topo"><button class="redondo" data-ir="niveis" aria-label="Voltar aos níveis"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg></button><h1 id="enigmas-nome"></h1><span></span></div>
+  <div class="paginas">
+    <button id="bloco-antes" class="redondo" aria-label="Bloco anterior"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg></button>
+    <div class="escolha"><select id="bloco" aria-label="Escolher bloco de enigmas"></select></div>
+    <button id="bloco-depois" class="redondo" aria-label="Próximo bloco"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 5 7 7-7 7"/></svg></button>
+  </div>
+  <div id="grade" class="bolas"></div>
+</main>
+
 <main id="aprender" class="tela" hidden>
   <div class="topo"><button class="redondo" data-ir="inicio" aria-label="Voltar ao início"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg></button><h1>Como jogar</h1><span></span></div>
   <div id="aulas"></div>
@@ -863,7 +959,7 @@ body {
 </main>
 
 <main id="jogo" class="tela" hidden>
-  <div class="topo"><button class="redondo" data-ir="niveis" aria-label="Voltar aos níveis"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg></button><h1 id="titulo"></h1><button class="redondo" data-regras aria-label="Como jogar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.800 9a3.300 3.300 0 1 1 4.700 3c-1 .5-1.500 1.200-1.500 2.300M12 18v.1"/></svg></button></div>
+  <div class="topo"><button id="jogo-voltar" class="redondo" aria-label="Voltar aos níveis"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg></button><h1 id="titulo"></h1><button class="redondo" data-regras aria-label="Como jogar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.800 9a3.300 3.300 0 1 1 4.700 3c-1 .5-1.500 1.200-1.500 2.300M12 18v.1"/></svg></button></div>
   <div id="palco"><div id="quadro"><canvas id="tela" aria-hidden="true"></canvas><div id="casas" role="group" aria-label="Tabuleiro"></div></div></div>
   <p id="aviso" aria-live="polite" aria-atomic="true"></p>
   <section id="explica" aria-live="polite" hidden><div id="motivos"></div><div class="dupla"><button id="fechar-dica" class="botao">Eu preencho</button><button id="preencher" class="botao forte">Preencher</button></div></section>
@@ -888,6 +984,7 @@ body {
   <h2 id="fim-t">Resolvido!</h2>
   <p id="fim-texto"></p>
   <button id="proximo" class="botao forte">Próximo nível</button>
+  <button id="ficar" class="botao" hidden></button>
   <button class="botao" data-fechar>Ver o tabuleiro</button>
 </dialog>
 <script>
@@ -1122,7 +1219,8 @@ body {
     estadoPista: () => estadoPista,
     linhaColuna: () => linhaColuna,
     navegar: () => navegar,
-    proxima: () => proxima
+    proxima: () => proxima,
+    valorDaPista: () => valorDaPista
   });
   var VAZIO = -1;
   var REDEMOINHO = 4;
@@ -1159,6 +1257,7 @@ body {
     }
     return { casas, fim: "sai", passos: casas.length };
   }
+  var valorDaPista = (n, solucao, j) => navegar(n, solucao, j).passos;
   function estadoPista(n, v, j, pista) {
     const r2 = navegar(n, v, j);
     if (r2.fim === "aberto") return r2.passos > pista ? "erro" : "aberta";
@@ -1177,6 +1276,44 @@ body {
     return { repetidas, estados, completo, ok: completo && !repetidas.size && Object.values(estados).every((e) => e === "ok") };
   }
   var editavel = ({ dadas }, j) => !(dadas == null ? void 0 : dadas.includes(j));
+
+  // src/acervo.js
+  var POR_CAPITULO = 1e3;
+  var BLOCO = 50;
+  var ZERO = 48;
+  function ler(n, texto) {
+    const cod = Array.from(texto, (l) => l.charCodeAt(0) - ZERO), solucao = cod.map((x) => x >> 2), pistas = {}, dadas = [];
+    cod.forEach((x, j) => {
+      if (x & 1) pistas[j] = valorDaPista(n, solucao, j);
+      if (x & 2) dadas.push(j);
+    });
+    return { n, pistas, solucao, dadas };
+  }
+  function criarAcervo({ NIVEIS: NIVEIS2, ENIGMAS: ENIGMAS2, capitulos }) {
+    const trilha = (c) => capitulos[c].ate - capitulos[c].de + 1;
+    const quantos = (c) => trilha(c) + (ENIGMAS2[c] ? ENIGMAS2[c].casas.length / ENIGMAS2[c].n ** 2 : 0);
+    const onde = (i) => {
+      if (i >= POR_CAPITULO) return { c: Math.floor(i / POR_CAPITULO) - 1, k: i % POR_CAPITULO };
+      const c = capitulos.findIndex((x) => i >= x.de && i <= x.ate);
+      return { c, k: c < 0 ? -1 : i - capitulos[c].de };
+    };
+    const indice = (c, k) => k < trilha(c) ? capitulos[c].de + k : POR_CAPITULO * (c + 1) + k;
+    const existe = (i) => {
+      const { c, k } = onde(i);
+      return Number.isInteger(i) && c >= 0 && c < capitulos.length && k >= 0 && k < quantos(c) && indice(c, k) === i;
+    };
+    const nivel = (i) => {
+      const { c, k } = onde(i);
+      if (k < trilha(c)) return NIVEIS2[i];
+      const { n, casas } = ENIGMAS2[c], q = (k - trilha(c)) * n * n;
+      return ler(n, casas.slice(q, q + n * n));
+    };
+    const nome = (i) => {
+      const { c, k } = onde(i);
+      return `${capitulos[c].nome} ${k + 1}`;
+    };
+    return { trilha, quantos, onde, indice, existe, nivel, nome };
+  }
 
   // src/deducao.js
   var unicos = (l) => [...new Set(l.filter((k) => k !== void 0))];
@@ -1375,7 +1512,7 @@ body {
     let aula = null, passo = null, nivel = null, visual = null;
     let v = [], notas = [], fixas = [], sel = VAZIO3, foco = null, dica = null, erros = 0, pronto2 = false, volta = null, espera = 0;
     const basicas = AULAS2.filter((a) => a.antes === 0);
-    const pendentes = (n) => AULAS2.filter((a) => !dados.aulas[a.id] && (a.antes === 0 || a.antes === n && !dados.feitos["n" + n] && !dados.partidas["n" + n]));
+    const pendentes = (ate) => AULAS2.filter((a) => !dados.aulas[a.id] && (a.antes === 0 || a.antes <= ate && !dados.feitos["n" + a.antes] && !dados.partidas["n" + a.antes]));
     const comecou = () => basicas.every((a) => dados.aulas[a.id]);
     function comecar(lista, fim) {
       fila = lista;
@@ -1684,7 +1821,7 @@ body {
   var $2 = (id) => document.getElementById(id);
   var VAZIO4 = -1;
   function iniciar(cfg) {
-    const { NIVEIS: NIVEIS2, DIARIOS: DIARIOS2, regras, Visual: Visual2 } = cfg;
+    const { DIARIOS: DIARIOS2, regras, Visual: Visual2 } = cfg, acervo = criarAcervo(cfg);
     const CHAVE = cfg.id + ":v1";
     const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let dados = { feitos: {}, partidas: {}, som: true, ultimo: 0 };
@@ -1712,17 +1849,48 @@ body {
       const d = /* @__PURE__ */ new Date();
       return DIARIOS2[Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) % DIARIOS2.length];
     };
-    const capitulo = (i) => cfg.capitulos.find((c) => i >= c.de && i <= c.ate);
+    const capitulo = (i) => cfg.capitulos[acervo.onde(i).c];
+    const feito = (i) => !!dados.feitos["n" + i];
+    const quantosFeitos = (c) => {
+      let q = 0;
+      for (let k = acervo.quantos(c) - 1; k >= 0; k--) if (feito(acervo.indice(c, k))) q++;
+      return q;
+    };
+    function porResolver(c, de = 0, total = acervo.quantos(c)) {
+      for (let q = 0; q < total; q++) {
+        const i = acervo.indice(c, (de + q) % total);
+        if (!feito(i)) return i;
+      }
+      return -1;
+    }
+    function seguinte(i) {
+      const { c, k } = acervo.onde(i), ultimo = cfg.capitulos.length - 1;
+      if (k < acervo.trilha(c)) {
+        for (let q = c; q <= ultimo; q++) {
+          const s = porResolver(q, q === c ? k + 1 : 0, acervo.trilha(q));
+          if (s >= 0) return s;
+        }
+      }
+      for (let q = 0; q <= ultimo; q++) {
+        const s = porResolver((c + q) % (ultimo + 1), q ? 0 : k + 1);
+        if (s >= 0) return s;
+      }
+      return -1;
+    }
+    const continuar = () => {
+      const u = acervo.existe(dados.ultimo) ? dados.ultimo : 0;
+      return feito(u) ? seguinte(u) : u;
+    };
     function abrir(chave) {
       var _a2;
       const diario = chave[0] === "d", i = diario ? -1 : +chave.slice(1);
-      const nivel = diario ? doDia() : NIVEIS2[i];
-      const aulas = tutorial.pendentes(i);
+      const nivel = diario ? doDia() : acervo.nivel(i);
+      const aulas = tutorial.pendentes(diario ? -1 : Math.min(i, capitulo(i).ate));
       if (aulas.length) {
-        const destino = diario ? "Jogar o desafio" : i ? `Jogar ${capitulo(i).nome} ${i - capitulo(i).de + 1}` : "Jogar o nível 1";
+        const destino = diario ? "Jogar o desafio" : i ? `Jogar ${acervo.nome(i)}` : "Jogar o nível 1";
         return tutorial.comecar(aulas, { texto: destino, pular: true, aoTerminar: () => abrir(chave) });
       }
-      const salvo = dados.partidas[chave];
+      const salvo = dados.partidas[chave] ?? (dados.feitos[chave] ? { v: nivel.solucao.map((x) => cfg.logica.dispensa(x) ? VAZIO4 : x) } : void 0);
       const n2 = nivel.n ** 2;
       p = {
         chave,
@@ -1747,7 +1915,7 @@ body {
       montarCasas($2("casas"), nivel, tocarCasa);
       montarTeclas($2("teclas"), cfg.teclas(nivel.n), colocar);
       if (i === 0 && intocado()) p.foco = acharDica(cfg, nivel, p.v).foco;
-      $2("titulo").textContent = diario ? "Desafio do dia" : `${capitulo(i).nome} ${i - capitulo(i).de + 1}`;
+      $2("titulo").textContent = diario ? "Desafio do dia" : acervo.nome(i);
       ajustar();
       atualizar();
       ir("jogo");
@@ -1805,18 +1973,25 @@ body {
       atualizar();
       const nova = !dados.feitos[p.chave];
       dados.feitos[p.chave] = 1;
+      delete dados.partidas[p.chave];
       gravar();
       visual.vitoria();
       som.tocar("vitoria");
       avisar("Resolvido!");
-      const prox = p.diario ? -1 : p.i + 1;
-      const temProx = prox >= 0 && prox < NIVEIS2.length;
-      $2("fim-texto").textContent = p.diario ? "Amanhã tem outro." : temProx && capitulo(prox) !== capitulo(p.i) ? `${capitulo(p.i).nome} completa. Próximo capítulo: ${capitulo(prox).nome}. ${capitulo(prox).texto}` : temProx ? nova ? cfg.textos.fim : "Mais uma vez resolvido." : "Você chegou ao último nível.";
-      $2("proximo").textContent = temProx ? "Próximo nível" : "Ver níveis";
-      $2("proximo").onclick = () => {
-        $2("fim").close();
-        temProx ? abrir("n" + prox) : ir("niveis");
+      const prox = p.diario ? -1 : seguinte(p.i), c = p.diario ? -1 : acervo.onde(p.i).c;
+      const sobe = prox >= 0 && capitulo(prox) !== capitulo(p.i), fica = sobe ? porResolver(c, acervo.trilha(c)) : -1;
+      const conta = p.diario ? "" : `${capitulo(p.i).nome}: ${quantosFeitos(c)} de ${acervo.quantos(c)}.`;
+      $2("fim-texto").textContent = p.diario ? "Amanhã tem outro." : prox < 0 ? "Você resolveu todos os enigmas do jogo!" : sobe ? `${conta} Próxima dificuldade: ${capitulo(prox).nome}. ${capitulo(prox).texto}` : `${nova ? cfg.textos.fim : "Mais uma vez resolvido."} ${conta}`;
+      const botao = (id, i, texto) => {
+        $2(id).textContent = texto;
+        $2(id).onclick = () => {
+          $2("fim").close();
+          i >= 0 ? abrir("n" + i) : ir("niveis");
+        };
       };
+      botao("proximo", prox, prox < 0 ? "Ver níveis" : sobe ? `Ir para ${acervo.nome(prox)}` : "Próximo nível");
+      botao("ficar", fica, fica < 0 ? "" : `Ficar: ${acervo.nome(fica)}`);
+      $2("ficar").hidden = fica < 0;
       esperaFim = setTimeout(() => {
         if (location.hash === "#jogo") $2("fim").showModal();
       }, calmo ? 300 : 2600);
@@ -1901,7 +2076,7 @@ body {
       [...$2("teclas").children].forEach((b) => b.classList.toggle("gasta", !!cfg.anota && usados[b.dataset.v] >= n));
       const licao = !p.diario && cfg.licoes[p.i];
       const cumpridas = cfg.anota && !s.completo && !intocado() && Object.values(s.estados).every((e) => e === "ok");
-      avisar(s.repetidas.size ? cfg.textos.repetida : p.sel >= 0 && cfg.lerCasa(p.nivel, p.v, p.sel) || (cumpridas ? "Todas as pistas batem. Agora só falta não repetir: compare linha e coluna." : licao || (intocado() ? cfg.textos.comeco : "")), s.repetidas.size > 0);
+      avisar(s.repetidas.size ? cfg.textos.repetida : p.sel >= 0 && cfg.lerCasa(p.nivel, p.v, p.sel) || (cumpridas ? "Todas as pistas batem. Agora só falta não repetir: compare linha e coluna." : licao || (intocado() ? cfg.textos.comeco + ["", " A que tem cadeado já vem pronta.", " As que têm cadeado já vêm prontas."][Math.min(2, p.nivel.dadas.length)] : "")), s.repetidas.size > 0);
     }
     let ultimoAviso = "";
     function avisar(texto, ruim) {
@@ -1944,42 +2119,87 @@ body {
       };
     }
     function pintarInicio() {
-      const prox = NIVEIS2.findIndex((_, i2) => !dados.feitos["n" + i2]);
-      const i = prox < 0 ? 0 : prox;
-      const c = capitulo(i);
+      const i = continuar();
       const novo = !tutorial.comecou();
-      $2("jogar").innerHTML = novo ? "Começar<small>O jogo ensina enquanto você joga</small>" : Object.keys(dados.feitos).length ? `Continuar: ${c.nome} ${i - c.de + 1}` : "Jogar";
+      $2("jogar").innerHTML = i < 0 ? "Rever os níveis" : novo ? "Começar<small>O jogo ensina enquanto você joga</small>" : Object.keys(dados.feitos).length ? `Continuar: ${acervo.nome(i)}` : "Jogar";
       $2("aprender-abrir").classList.toggle("novidade", !novo && tutorial.basicas.some((a) => dados.aulas[a.id] !== tutorial.FEITA));
       $2("jogar").onclick = () => {
         som.acordar();
-        abrir("n" + i);
+        i < 0 ? ir("niveis") : abrir("n" + i);
       };
       $2("dia").textContent = dados.feitos["d" + hoje()] ? "Desafio do dia: resolvido" : "Desafio do dia";
       $2("som").setAttribute("aria-pressed", dados.som);
       $2("som").setAttribute("aria-label", dados.som ? "Som ligado" : "Som desligado");
     }
+    function bolas(c, de, total) {
+      let html = "";
+      for (let k = de; k < Math.min(de + total, acervo.quantos(c)); k++) {
+        const i = acervo.indice(c, k), ok = feito(i), salva = !ok && dados.partidas["n" + i], fixo = salva && acervo.nivel(i);
+        const meio = salva && salva.v.some((x, j) => x !== VAZIO4 && regras.editavel(fixo, j));
+        html += `<button class="nivel${ok ? " ok" : meio ? " meio" : ""}" data-i="${i}" aria-label="${acervo.nome(i)}${ok ? ", resolvido" : meio ? ", em andamento" : ""}">${k + 1}</button>`;
+      }
+      return html;
+    }
+    const ligarBolas = (el) => el.querySelectorAll(".nivel").forEach((b) => {
+      b.onclick = () => {
+        som.acordar();
+        abrir("n" + b.dataset.i);
+      };
+    });
+    function posicao(c) {
+      const u = acervo.existe(dados.ultimo) ? acervo.onde(dados.ultimo) : { c: -1 };
+      const i = u.c !== c ? porResolver(c) : feito(dados.ultimo) ? porResolver(c, u.k + 1) : dados.ultimo;
+      return i < 0 ? 0 : acervo.onde(i).k;
+    }
+    const JANELA = 8;
     function pintarNiveis() {
-      $2("lista").innerHTML = cfg.capitulos.map((c) => {
-        var _a2;
-        let feitos = 0, bolas = "";
-        for (let i = c.de; i <= c.ate; i++) {
-          const ok = dados.feitos["n" + i], meio = !ok && ((_a2 = dados.partidas["n" + i]) == null ? void 0 : _a2.v.some((x, j) => x !== VAZIO4 && regras.editavel(NIVEIS2[i], j)));
-          feitos += ok ? 1 : 0;
-          bolas += `<button class="nivel${ok ? " ok" : meio ? " meio" : ""}" data-i="${i}" aria-label="${c.nome} ${i - c.de + 1}${ok ? ", resolvido" : meio ? ", em andamento" : ""}">${i - c.de + 1}</button>`;
-        }
-        return `<section><header><h2>${c.nome}</h2><span>${feitos} de ${c.ate - c.de + 1}</span></header><p>${c.texto}</p><div class="bolas">${bolas}</div></section>`;
+      $2("lista").innerHTML = cfg.capitulos.map((cap, c) => {
+        const feitos = quantosFeitos(c), total = acervo.quantos(c);
+        return `<section><header><h2>${cap.nome}</h2><span>${feitos} de ${total}</span></header><div class="barra"><i style="width:${feitos && Math.max(2, 100 * feitos / total)}%"></i></div><p>${cap.texto}</p><div class="bolas">${bolas(c, Math.floor(posicao(c) / JANELA) * JANELA, JANELA)}</div><button class="botao todos" data-c="${c}">Ver todos os ${total}</button></section>`;
       }).join("");
-      $2("lista").querySelectorAll(".nivel").forEach((b) => {
+      ligarBolas($2("lista"));
+      $2("lista").querySelectorAll(".todos").forEach((b) => {
         b.onclick = () => {
-          som.acordar();
-          abrir("n" + b.dataset.i);
+          aberto = null;
+          abrirBloco(+b.dataset.c);
         };
       });
     }
+    let aberto = null;
+    function abrirBloco(c, k = posicao(c)) {
+      aberto = { c, b: Math.floor(k / BLOCO) };
+      ir("enigmas");
+    }
+    function pintarEnigmas() {
+      aberto ?? (aberto = { c: acervo.onde(Math.max(0, continuar())).c, b: 0 });
+      const { c, b } = aberto, total = acervo.quantos(c), blocos = Math.ceil(total / BLOCO);
+      $2("enigmas-nome").textContent = cfg.capitulos[c].nome;
+      $2("bloco").innerHTML = Array.from({ length: blocos }, (_, q) => {
+        const de = q * BLOCO, ate = Math.min(de + BLOCO, total);
+        let ok = 0;
+        for (let k = de; k < ate; k++) if (feito(acervo.indice(c, k))) ok++;
+        return `<option value="${q}">${de + 1} a ${ate}${ok ? ok === ate - de ? " ✓" : ` (${ok} de ${ate - de})` : ""}</option>`;
+      }).join("");
+      $2("bloco").value = b;
+      $2("bloco-antes").disabled = b === 0;
+      $2("bloco-depois").disabled = b === blocos - 1;
+      $2("grade").innerHTML = bolas(c, b * BLOCO, BLOCO);
+      ligarBolas($2("grade"));
+    }
+    const mudarBloco = (b) => {
+      aberto.b = b;
+      pintarEnigmas();
+      $2("enigmas").scrollTop = 0;
+    };
+    function sairDoJogo() {
+      const { c, k } = p && !p.diario ? acervo.onde(p.i) : { c: 0, k: 0 };
+      if (k >= acervo.trilha(c)) abrirBloco(c, k);
+      else ir("niveis");
+    }
     function pintarAprender() {
       const item = (a) => {
-        const feita = dados.aulas[a.id] === tutorial.FEITA, c = a.antes ? capitulo(a.antes) : null;
-        return `<button class="aula${feita ? " ok" : ""}" data-id="${a.id}"><b>${feita ? "✓" : cfg.AULAS.indexOf(a) + 1}</b><span><strong>${a.nome}</strong>${a.resumo}${c ? `<em>${c.nome} ${a.antes - c.de + 1}</em>` : ""}</span></button>`;
+        const feita = dados.aulas[a.id] === tutorial.FEITA, quando = a.antes ? acervo.nome(a.antes) : "";
+        return `<button class="aula${feita ? " ok" : ""}" data-id="${a.id}"><b>${feita ? "✓" : cfg.AULAS.indexOf(a) + 1}</b><span><strong>${a.nome}</strong>${a.resumo}${quando && `<em>${quando}</em>`}</span></button>`;
       };
       const depois = cfg.AULAS.filter((a) => a.antes);
       $2("aulas").innerHTML = `<section><h2>O básico</h2>${tutorial.basicas.map(item).join("")}</section>` + (depois.length ? `<section><h2>Mais adiante</h2>${depois.map(item).join("")}</section>` : "");
@@ -1992,7 +2212,7 @@ body {
         };
       });
     }
-    const TELAS = ["inicio", "niveis", "jogo", "aula", "aprender"];
+    const TELAS = ["inicio", "niveis", "enigmas", "jogo", "aula", "aprender"];
     function ir(tela) {
       if (location.hash !== "#" + tela) location.hash = tela;
       else mostrar();
@@ -2000,11 +2220,12 @@ body {
     function mostrar() {
       let tela = location.hash.slice(1);
       if (!TELAS.includes(tela) || tela === "aula" && !tutorial.ativo()) tela = "inicio";
-      if (tela === "jogo" && !p) return abrir("n" + Math.min(dados.ultimo, NIVEIS2.length - 1));
+      if (tela === "jogo" && !p) return abrir("n" + (acervo.existe(dados.ultimo) ? dados.ultimo : 0));
       document.body.dataset.tela = tela;
       for (const t of TELAS) $2(t).hidden = t !== tela;
       if (tela === "inicio") pintarInicio();
       if (tela === "niveis") pintarNiveis();
+      if (tela === "enigmas") pintarEnigmas();
       if (tela === "aprender") pintarAprender();
       if (tela === "aula") requestAnimationFrame(tutorial.ajustar);
       if (tela === "jogo") requestAnimationFrame(ajustar);
@@ -2021,6 +2242,10 @@ body {
       abrir("d" + hoje());
     };
     $2("ver-niveis").onclick = () => ir("niveis");
+    $2("jogo-voltar").onclick = sairDoJogo;
+    $2("bloco").onchange = () => mudarBloco(+$2("bloco").value);
+    $2("bloco-antes").onclick = () => mudarBloco(aberto.b - 1);
+    $2("bloco-depois").onclick = () => mudarBloco(aberto.b + 1);
     $2("som").onclick = () => {
       dados.som = !dados.som;
       gravar();
@@ -2096,7 +2321,8 @@ body {
       const janela = document.querySelector("dialog[open]"), tela = document.body.dataset.tela;
       if (janela) janela.close();
       else if (tela === "jogo" && p.dica) $2("fechar-dica").click();
-      else if (tela === "jogo") ir("niveis");
+      else if (tela === "jogo") sairDoJogo();
+      else if (tela === "enigmas") ir("niveis");
       else if (tela === "aula") tutorial.sair();
       else if (tela === "niveis" || tela === "aprender") ir("inicio");
       else return;
@@ -2615,6 +2841,76 @@ body {
     }
   }
 
+  // src/enigmas.js
+  var ENIGMAS = [
+    { n: 4, casas: [
+      "04<8=860508=9=1504=89<0540:=<94105<88=60=904409<06<8=185580<9<40084=82<44=08<59109<44<81=249940<09<5=6095<80914<0:4=4<0991<4<4800=48580<=08586<10=58480<80>4=4910=5884<0582<=0940=8448<1940<<05:0=85804<58<2=4190=85=24894<0581<0?85950<<04848=1148<=:4140<99=04158<8=05=84041>8168<=8058<4150<918<5840=4<90=15:1<48418<=90594<21=85580==24984<024<8480==0959=41408=16<98<04<940409<16<8<8408=1540=9048<9<24<850418<84<00=48<:15418<=9058<5004=:480=04<88=50=0:5481<80=51=48=690482=0<4995<0<09448<1<0681=85940=490<84>10<85=0584<18048=92<4<8514<2880=5194<=4904=29<480804<19<5508<9<40<;0514<850<99>04<480094<519<9<4004=8=:055<09=48080<41:5<5<:1804<18<5=4196<91=05909<4940<80=54<81<408196<048<=16858=09=0404<8428==9059<5004<9=804508=:=4004=9<8249<40409=05<8=8044>81904=07<9480<8<40=19508<5924=<4085<9109<45<81904<=529",
+      "0:4=41<88=04=4910<48=184:5<1580<0=4894<1<805509>0=58480<94>0<0950=58=804:4<1408=0=845:<1804<=4190=85<048960<48=10=85=508904<48=2148<48>0=0589=14148=4<0991<4<96115<850:<8=41<905184=90<54<:1=40818<5=1494<80942=1=4884<0=0:5581=1>49=09548<1850<284<=08484=15<19408=<80514<89=5240=89<04<841258=40=90<84940<=960418<8<14=86115<8419<<84016<88=15480=0<8594>0=058481<=08496<10<5848<11<:5904<=41948<1<4181<85815>491<84<10<69=0954<18184=90>5=4904<2890<4=491094<4=81=429804<09<5509<0=4894<0=:0550<9<8408<05169<580=94<2<0850<485<81904<<41;08=45<;0=40908<4904<804=1:<54<80=41980=64<08194<<590814<<68018<54=1881=50:4=<4805<0984<1580<=0781=9484=10<:5580<=059851<48=1=0:40<488<5004<9=804508>094=8<04=4:140<809<45<81940>=0580:4=4<08=48191<50<49=084960<48=10=48=48080<5691<0=58840<58>0<0950=84480=:4<0=1580=8558<0=048942=",
+      "0=85=15848<0942=0?49=094480=94<0148<50>8=9408<15148=8?0540<8<95015<88>40508==90518<54<09=680914=19<5804=5<80=6091=49=904408<95<21>85840=58<0<159408<16<9=8048=40409<16<88=40=90540=8=:41840=0<9440=9840<0=84<952418<=5088<5109>541>9048<9<41=905480=94<0<2480=94482<=0950=4895<048<11<:5940<<05948=00<5:=085940=491<9<4204=9<0844<18=085194<95<24<81840==05929<54=90804<24=9<91450:<84<0<8051<5950<9=8048<4115:<5<0808<4=4:1904=5<9180>5184<<41960=8=840058<9=05804=4>0918<4=58080=6=4815<08094=814>=9054<9004=9840=58>0=0490<9584<1580<=1950>58850>08<4=0485<81851>08<54<90=1498<50408=<80414=:904=0<86<40858=1914<4>8008<5=508914>4<80<41809=594=00<49<084690=95<1<0:5480<0<599<52<905508<04<906<8=840518=8=0509<45<81=249940<0=58490=>08494<10=8448<1:40<=158148<9<24<85040=914<9=0:4490<9=4015<98<40482==095184<80<54=28=590",
+      "185<4<0980>4=49019<4=6094<80914=1<48508<=90584<21<85=24895<0491<1=85950<=0484:=0409<16<88=05<940409<16<8=8418=04418<=8249<5004=941<8048=9<24<850480=<0681<8484=1481=04<88=50=0:548<1940<=15:1<9448=1<0591<84940>490<84>11<85<0584<28085<=09584<14<2890=5094<=490508<0<49=;0594<050:<9<4004=9<90450=8068<=8408=055<09<4801:4=80<45<:0084<=41990<468<08<05148==0496=19<480804<19=4814<<40918<45<9281<54<19=780094<841<40>8<8501=9584<2508<=9051<59850>0<8548=0=0598<15<491184<50<:8=06=84150<8058=914<0>8448<1=509914=<80404<85<83940=0<84=04849>1950<0<:5=84050<895<2<0840<49580=:1<4<851148=4<09:40=<0491<8448=0:<41=095580<04=9<1851=58580<94<2<490184<9<2540<9<509184<80<44>91<81584<0428=0=4905<8408==815:=4109<55<82904<=4190=4994<0<804509>0=49<08494<0582<0=58480<94>0=09514<9=:15408=9<4015<8490<8>40<09515<8=8048<70408=",
+      "15<9=:044<80914<184<50<89=05=49218<4924=<4084<911<49=:0484=0409=1>4994<0<085491<40=89<05<840248=418==:0504<89=50491=0<4:95<0<085492<=08584=00=594<19186<90<5=490508<8?05<84005<950<98<14048<>85150<9<8409<05248=582=94<1<0850<585<81906<<50808=468<1048=8=15=058804==48018<65<09814<1:<54<80=50981<64=19048<=94081=50:5<=4804<0984=10<68580==095850><04948<01<948<15=05848<0258<8<5204<9=804509<914<4<08<48108=6914>08<5<4085<8191=44<09194<>580951<0<:540<8=9409<1640<8=850058=:41<48<00<95=158:4=1480=0<59=184<1490>84840<48=1<1855:0=84<00=58<490184=6<0981<5<5098=4028=5409<<81584<12<59509<<851148<9<2540<9=148860<1<8558=0=1855:0=0<4895<0=18584=10<485:1<=4914=08084=91<6=5184<8008>5905<09<55<82940<=0590=95<14948<0940>148<50>8=9518<05148=9<2540<8<95018<55<09=680814=194<4<08=4:191<519<5804=5<80>4191=8448<1=249940<",
+      "2<49=814408=95<0409<16<8<8058=40491=8<5004<9<2954<81<40818<5834=4<91841<<05:19<550<98<40<:04158<519<05<89<40=:055<09<48092<5094=5<:0804<18<5=41968<1904<<4190<956<18=095094<95<080=6=5805<08094<81=4085<4=08>49184<0=816408=0<4984=10<:5580<=058850>48<0<0581=948<40<80514<:418=8<50408==80416=8914<4<80<42908=4914>08<5=4805<09940=<06908<44=8195<1<085481<0>589<1641<8095<=5809<52=914508<05<8:<41481<04=9=095<1491>84580=94<0<19486<14<09194<<490384=40<99=05<5194=:1084<81<5<8159<4204=8418=<91414<:4<80914<=1495:<00<84950==18586<1480<0=58=41918<4904<5<82=49190<5084<5=28=8150=5884<0609<=8409=15048=60<9=851508<04<99>05=9048<51408=24<9>14908<4840=5<9005<8914<=8055<8115<841:<8=41<9050=8448<1;40<<15815<8=:40408=9=0519<5=4094<80824=40=9=:40840<0<9548=1<0591=94:40<491=94<00<85=069508<8?40<80505<950<99<24084<<580",
+      "519<0=4894<0<9255<19084<=4:091<5608==8051<4885<16<1880<4<481184=80=44>08=841048=814>=4084<9109=581=50:4=4<80=40984<1580<<0691=9484<2508==9051<58850>=0480<8458<18<41480==09524<88=40=905248=40<9914<4<8204<9<914915<0:<54<08<59091=44<19=4800:4<951<0<:548<0=0499<14<84160<8058=:4=1408<0<48<915:<51048<=80550<9<1842<4995<0481<<194:4=1084<4<19<491184=80>54<18<5195<80805<29<5<850148<40<9:=04<91414<:8<40409==149:40<4<8009=5=1858=5004<8490>=4198=40409<18?4=50829<54<81805<=81484<0428=0=49=85040<8248=9=05=85160=98<05049<>419914<48<10<94184=5<80<42980=4094<=4085<8191<515<84<81=805914<40=8168<9<04<9414=09<08584<0194<815<04<85<81=905850=<08548=01<49<84104=89<05419<=491904=08<54<180:=44<81904=<41915<8408==:059=4015<9=8048<40428=16=8480<8<40=1951=49580<94>1<1842=49<08494<1581<419<=:0504<89=5041<89<04<841258=",
+      "492=0<4894<0=194508<9>05<84005<8580<=08484>10<585<:0804<=41909=46<19084<80=5=590814<<68019<54<098<5204<9=904509<91<64<19084<=49094<0<1850=48690<94=00<68580==0959<41<08505<8590>:1<55<19148<<940:=04=48150<8094=<1491>84840=49=0<1955:0=0<4895<0<491480=0<59:1<5<58019<55<08904><850148<8<2540=9<950348<4<0991<4=18484=10<4:590<=185580=86<00=49=4804<2980<4194==5082=8448<1814==80484<12<58509==8504<08248=91<5=85180=54<08258<>508804<4<9109=4184=90<44<:1=408094=90<5<4:14<0815<88<40580==095491<80<51=48=5804=1884<0184==09581<5=490194<4<088<05<048048<48=1=0488<0448<0158<=8414<1:80=5059<581<=0848<4015=8<51890<4184<4<9141=8048<=9508<050=4890<4=481480=04<8=1848<41491<41<8=4808=05084=0=95<14958<0940>148=9<2540<8=940194=5<08=4:181<4419<06<8=8058=50491=8<5004<9=2945<;0=40908<5904<6<81840==05909<481=50:5<=4805<09",
+      "8<51508=>80514<8914=4<81<60908=5940=<07808<44<90951<<05848>00<959<41<095680<04=9:4=1480=0<59=084<0488<05358<58<0<184:4=14<08194=<19586<1480<0=58<4919<05084<52<9<81415<:804<5<91<85014<8508=8=24<91415<:4<80914<=18514<8490>9<41=41818=5805<6<90=4194=:0084=90<4=49190>5084<4<19=815805<6<8014=9=850508<8<2504=9=9500<94840=60<991<5<851148>4<18184=9=04<4:140<80<84580=94<0=158194<=0854<0995<04<09=085194<95<050:<8<4014<9=91481=4084=4=08=691904<=8054<9104=9=185580=8<4004=914<8=805804<5<815<18<84080<4158<=14984<00<84490=48<1941<=0580<94<4901<48580=91<5=8148=5004<8419<4=19048<90<5<85084=0=8051<49409<914=48<0=4090=84<8049<4140=9058<950<40<8<8410<844=08<48180<5194<41=88<05148<<940519<0=4894<0=92484=11<:5580<<05885<0508<<8141>58915<0:<54<08=49094<1<086581<0<599<04<84160=8058=9<51<905608<04<9:40=<0481<8449<1",
+      "<05918<4940=6<90<1851=48580>94<1<19584<10:4=4<19<50839<44<81904=<81515<8:<40409=<9049<51608<14=9<950148<40<98=06=149:40<4<8109=5=4185<:008=5904<=4815<18084=91<6=5085<:080<4095<=8409=15048<60<9=85050=:840<0<95=90484<1408=2<4904=9<804508<8=604<2880<4<850158<0=48<915408<94>1194<=4084<8191<54<18=481186<80=4580=<04884<01<9584=10<48508=<915904=4<8004<9=905=815508=0<4895<0=85040=88<05059<814=0<84<40848=1418<9<40=80504=8850<08<5=0495<804=09<08484<0195<<84150<8058=8=15508<0<48=80594=08<50<40818<5419<950<<0840<5849<0=814914<04<84<9184=0=0851<48490<508==40908<48=400<85=158840<49=018=58<51508<<4080<48=185490=94<081=4<4915<08094<814<=90504<94=801<49=48081<4580<508<09<4=4089<419=14<841408<25<8:<14<850149<40=9<08484=11<4:590<<185480=86<00=59<48141<8194=9>05<50908<49<50419><815608=8<4014=9<850148<9<2540<9",
+      "=05848<01<:5940==18515<98<40582<=418916<09<54<90=481904=08>55<18=508814<4<:019<5=81594=10<48428==8508<0440>9158<=9504<1880<5249<0=85960=48<0<05950=88?40048=<805148<50>8=9418<1515<88<40580==1944<9080<5184==41958<19<04<048048<84=1184==0854<1891<50<59<480590<<4181=8458<1904<40=9<4808<04094=904=4<80=80504<9481<0<49=08585<0851<48<00=95=048184<81<5=4804<18=5188=40409<09=450<89<05<490084<8<50=80514<9409<9<5008<4=409509<0=58490<<08595<1<148940<0<8549=051<8<8418<04158<=84080=54<08158<8=50048==80450<8148<40<98=15<94084<1581<=0950<4809<44<81840=<05914=8=0858<40580<4<1984<0194<=094841<1<85<04958<0<0598<0448<1058<<5081<85804<49=0=1851<48840<48=0491<84<00=58=09448<1=4180=85804<:4=1481<0=58=094<91414<:408<8=50=1481<85840<49>1=18496<1480<0=58=418916<48<00=95=491184<4<0:91<5=51809<5804=6<90=5185<:0084<81<5",
+      "=8508<0504>8419==851508<9<2504<9=95024<8408=8=0595<0<814409<0>58148=<0498<0448<019<54<09=480914<4<91184==41980<45<09084<94<0=09584=14<18=085184=9<1504<8<840508=<951048=4<0981<4418=8<0404<8=94195=00<48=804509<0=95814<=40848=081=5<850049<4<09<1850=5884<0491<058<40<9<8148=505<08=85080<5049<8=04=48140<8195<9=14<04848<1049<=14984<00=94590<0<85=508804<48=1815<08<4=4095<800=5984<0=084490=941=<04848<10<94=5811=48480=80<4<148148<59<08<05084==0854=0895<040=8084=9<05<49050<98<40=904049<841<40<9<8401<95<490184<50<89=04148<48<09<05<15850<8840<=8410<8581<50<58490<<490<1480=9548<1940<=14809<54<81841<058==8058=5040<991<4480=0=48<58004<88=50=085480=148==80440<89=41840<<8401<8450<9<950148<40<:8=05=4915<08084=91<6=5184=:008<5904<=81515<88<42418==9148<50428=04<9=9509<14048=60<915<841:<8=40<9051<8485<0=049491<",
+      "4<91=805904<04=95<09084<=08494<184=10<48508==905<195580=8<4004=9=815904=04<84=90=914508=0<4895<0<40890<5184<4=9140<8=480195<9<0509<48<51408==419<4185<80805<09<50=4890<5<481490<804=0=85=40849<0841<08<5=0585<80<1598<04148<49<0408=0<49<80485<01<84850<=04848=181<5<490184<5<080=9484=1580=<04895<0<0844=08084=41=8058<=9408<05851<4<9008=5<0490<48940=<09549=0480=8<40=08505<980=4=8414<08059<85<0=8050<49408=9<50<40808<5419<0=58<094480=94<080=4149<4<08=941148<81<5=8504<08148=4<0981<4<94014=8=805805<4<90084=<40990<45<809=04048<<04848=108<5408=8=40=50940<80<84<841940=850<48<10<49=094084=4<0981<4=4908<14=950148<40<9<91414<8904<5<81084<8=04=49150<848<1940<<0850=588<1548<1048<=058>508914<4<8019=41=4948<0=084940=4<9180<5184<=419814<18<54>81<508850<48>1<0491<94<08415<98=42490==408916<08<54<904=19904<18<5<480",
+      "<418418<8<5009<540=8=4809<05084==5180=8449<0904<<48150<8094=8=15148=48<1<0598=04804=48<0<5080=9484=1085<=0855<08<1854<1984<0194<40=9840<1<84<84040=9084<=5808<05851<4<80=04908=440=98<04148<<940480=0<49=08485<0094<80<5=4904<0991<4<4094<81195<0<49=48091<4480<4<0881<4=841048=841<0=48<08448=1914<04<84<91<9059<4108<5<418408=0=95=148840<48=0814=18<54<09<580418<=8058<5104=858<0=084840=0=58418<<40918<58=4058=09<04<048149<9<51048=<80550<819<5840<4<91<04940=8148<9<40<905914<04<8<8054=8140=9<840840<1=84950<0<8440<8<85148<1=0851=48850<=4188=40409<09<45<0884<1<085194<<851048=4<0981<40=59418<94<0<80585=01<48=805409<<8510<8541<8940<=950840<41<90<840<8550=8940<<9401=48=08448<1940<=491904<08<54<19581<<04884<01<959<1504<8<840509<1<85915<=40848<095<0<815408=2<58<4901=48580<91<540=9<8048=40049<814<=81404<84<91",
+      "941=<0840<5849<0<4181<85804=48=048=00<59=085940<418=18<5<4088=418<14<490184<50<941=8=841058<9<049=40<80504<8419<48<1048<=0589=14048<<0499<0458=00=95814<48=0=409418<8=1504<8=940841<0=85<04849=08<14=48150<8084=<840508<04<98=15185<=08484=15<0881=50<58490<<580481<=0851=4885<058<1904<<4180<94481<90<4=4810<58058<9=40=90540=8<0489<0548<0158=<8414<19048<91<540=9840<<8400<85950<40<80<84=840048==80450<89=41804=18<5<4095<8005<88=41=805409<0<84480=94<0=1584=18<84080<5148==481490=0<5990<41=85940==84040=89<15084<41<9<580184<50<98=05<490148<48<08=05<158148<40<9=8049=408<51<805148<40<9<1851<48940<48=081=5<490184<4=0805=89<40=085490<<518914<48<00<951<84840=58=0=158940=<8500<8540<84<18<18594<1094<81<5481<=4900<489<15<04848<1049<<50808<58<51419<=1498<04148<49<041=8084<9<05<580950<4<8008=5=048<50890<4184<5<91",
+      "<1480=8549<1940<48<1940<=1580<94=4184=80804=09<40=4980<4=480491<491<9<40<09504<85<80=805805<04=985<1=8050<48408==14908=4840<5<80418<=8050<4985=08<50<40918<4509<81<4481<0=48=49084=00<59=085490<4<1890<5=490084<048=91<5<8404<18<14809<44<81850=18=58<50508<=408490<<49180=50<48=81514<8804<5<81490=<0581<8585<0950<0<8548=1<0484<80=05809<5940<1=8458<0904<<4185<08085<<08484=1=95014<8408=8<0441<8=580194<8<059=50481<04<9=084851<08<54<90=148480<94<1<1840=5848<1940<<0850<59850<48<00<49=095=8158<4140<8058<185<<40980<54=90814<4<09=48109=415<84<81=805905<05<8814==8054<90<1954<0994<0095<8=14148<<04849=0419<=4088<5109<4<148148<58<08=058<1448<1048==05804=9<804804<5<81=480480<90<50=58915<48<0=4090=840=5858<0<085840==8408=1540<8059<81<5085<5<08<49004=8=0859<40580<0=9584<1580<<04841<8940<0<84<95181<4=8415<08048=",
+      "914<04<8<9054<90=48140=8094<8=15481<=0859<4005=8<50849<1804<1<95=148840<4<9109=48<1440<9<840158<<518914<08<54<905<09084<94<0=194<419508<8<5008=44<19904<18<4<5904<1984<0=084185<480<04<9=1849=4080=5=4094<90094<950<4<80<04909=481<44<19=480095<18<5509<9=40<409804=4=80<80415<8048=8=05=04958<00=59508<94<0<8050=9540<8941<<8408<05=049048<58<0490<84=10<49=08440=9084<=5809<04480=0<48=08585<19<0404<8<841508=815<=4084<9109<481=44<19048<=940185<=0854<0995<0815<14<84<81=90550<90=84=840840<84=05<18=085094<81<40<59=480491<<4189=4008<5419<=8048<4104=9418<8<1448=1<049058<=840841=40<90<94<8144<8104<9905<148<41<98=04=940<8501<8450=8940<<184184<94<04=0908<5408<=4098=5048<1048<=0499=04418<9<1504<8=940481<=15884<00<959<4008<5<419408<<4181<85804=58<048<1<4191=85804<419<04<88=50<905048=<80550<88=508<15<490184<50<8",
+      "814<=40909<54<805<8090<4<409084=<51809<44<81804==480580<0<5890=558<1<085840<1<59914<4<8104<9<81440=9=840058<9<04<19584<14<08184=058<9=40=80540<918<5850<4<90=158491<80<5<4801<58851<40<90<84<8505<0818<4<481804=0=8594<0=048491<48=18<04<048149<<84140=88<05158<41=8=8048<41048<5<18=481904<08=44=80=40980<4195<851<1<8540<9=84085=00<49=805409<148<50<9=8048=4084=1184<=0854=09=815904<04<94=904=1884<1184<=095058<8<0558<1=059=4800=4980<5490<=95050=8048=9<04=9504<18058<90<50<95814<=40849=0814<=8054<9104=8840=1<48<09449<1<850508=04<98=0414<8=185490=8<400<84=509804<58=0<490184<40<98=141<4881<5480<<5908<41=418408<09=4491<04<88=50<095481<80<51=48<59080=40<58490<<491<1951<48840<48=0850=5<8108=5<048<148940<0<8448=1=14884<00=95490<8<1441<9094<<591<84090=54<08158=0=58=08448<1940<48<0904<<5180=94=41808<48=50409<",
+      "048<91<5=8505<0805<89=40=805409<84=01<58=085490<158<9=05<84040<950<8084=9<05<49091<4481<0=48<580815<4<09=48109<4=85004<98<05419<41=8=480094<8<15=491084=4<1981<4851<<0851<4848<0480=9<41<08404=80=95814=58<0<409850<48=01<49<095418<=8051<4885=015<85<81=805805<4=81=805904<04=9=1854<0994<0095<084<=40990<54=80<15848<18<04059<84<1580<<1840=584<1880<5<841058<95<0<0844<08184=418<=4088<5109=4=9404<1880<5059<850<48<00=95=0498<15<850149<40<9<8150=5884<0419<<14909<44<81850<0=8484<1580=<058=148148<48<08=058=05048<=04949=0058<<0498<0449<10=94=850840<40<981=4=4094<81094<50<8840<<9401<9405<8914<=8054<90=1480=8449<1940<0=9448<1904<<418148<49<08<05<0590<8541<8940<=9408<1548<1049<=0481=4958<0=084840=4<19184<94<0<184481<=0850=4985<0<418418<8<5019=4=8408<1540=8059<419<08<4=4088=41840=5<80=04909<405=88<41=085490<",
+      "841<08=54<91=0484<1880<5194<<5908<1440<9<840149=148=48<0<0498=1540=8048<9<40=9054<80<05819<5840=4<1994<0=084085<148<=8058<5140=8481<=0858<4105=84<18904<18<5<5908<50<805148=40<9=9148<4140<8058<08<59<50=408409<<0851<4895<0481<915<04<8<9044<91814<=4081<8448=0<08514<8581<9=4019<5508<9=40<41850=81<84<841840<81=40<59=480490<<5189=4008<5409<058<4<0981<4<9414<8090<5=409085<50=8084<=5818<04904=4<80<80415<8148<40<99=14=940<41881<44<81095<58<1<085840<1=5848<1940=<0850<58850<=8411<8440<884=04<19=085094<8<04=049048<58=0850=40<81<85<840815<=40808<44=8148<1048<=0589=04814<=4084<9109=4<8510=8540<8940<=840841<40<90<9508<5408<=4099=40<8154<8104<8905<=184184<84<04=09=480480<90<50<59"
+    ].join("") },
+    { n: 5, casas: [
+      "<419B1:@4<@=80441>@88@4=049@0=04=B8804<@@?084<A9414@<18<19@4B409<8>@40194=A80=B44@8=1<4@0:@814<3<48A840B<50@=8=A480@<90529<4@<419BA94<040<@90@84<9>@05<841B049A<A0>849<@614@0<8A<408:A=4108@<4428@<=508@1@<48804@?@81<44=B81<482A08<4A5<8A08@1<6<5@08@258<41@8<8B4<008<5A=43@9@<90450B<80:=@4@=950=408A8@40<84<@0=924@0@58<40@>9A=8048<0A449<1B1@84=@05<8<4@:19@06<48@<024<8A<08@4@<51:9A1>44<80@<2A48B4=80084A=<851A40<@984B<00@94?@=0:4>8@505@<281<8@5@158<940<@@<1483A8<4<058@48=@184B0<4@2<8095@<94<0A<0@84B<9411>4@8<804A8@<0450@9<B48<195@2<0<8A440<8@<@049B95<0>A94094<1@@048=08A<64<0@8B094<9@<04481<A<5@800>4@82<49A8A<40<4A08408B<@:1<55@>800<85@@04<:<91A484A0<<40A9@8>04924<@4<A801@85<@50<84=:A00B<8480A4<=950@A84<06<@18<08@48A04>14<9A0@84=<90@4B4<819<42@40A<:5<B1804<8A@084<9@4<0>91@4<4A0:2<8A490=4A4@08<@97<0049@<@8>41=048A8A0<54<@3818A<540<B8=408A:@40<@=94050<8@@?409<8B400@8<6850@=84<A0096<@@=1854@90<<2@58<8A065@0<8@048=0<84A:5<@0@2=84>A408841A<49@=00<94@0:4A<5<@18@5<808@0<4<194B8<@60B8<14058=@4@09<=35@8@8=50<4@28:04<A0<8A45@08>4<@08<508@9A<420:5@<@08=40;A<4@<87040=9@840@>=@4094B8<0<4@198<0A428<5@A04:=04A8=81<4@6<1@8<B814@84>14<0@8@1<94084=A<B841:4@0=50>9@<B048248A<8<A04@94<1814<A@<0580@=:4=48@058B0<8@4<00=@8540<@;>491@A806<<480B80@<54@1:<A8=510<5@8",
+      "<A84148@0=05<B8@=184824=@A<85081@>5480@<15<8B<A4089A5>0<408@B0<4948A0<0<9@50:<5@9@0<4A<40850B8<<48A1480@<8<43A@1<490@8<4<7@8058>@1:@40<<408A@09<50=@4884@<00<:@540<8AA842<>@1588<A60<@408@409=38<@4418=@9@4>0<80@5A4<080<;4@42@8=<05A:08<4@8=B14A48<14@08<<@482158<@B8<0581@4=4<0A9@049<2=A48<:0@45@8>084<0AB481<8<04@08@=552<@8<@4:1068=AA940<4<0B8<0@958@=4040=8A8B40<@50<81<;@4<9@50:15@<<B0851<@4858<0@@48<0@490=<0B4848=A11<4:@8A0<406A<84@=81<82A5@084<8=50B41>8@=8A040<4A:B48=08@15<840@=0<B48A8<044A9<1>048A<@049@<804184@?40<9A86@<0@80=5>4@081A84<40<;A8=4@0A=84148<0@=04A904@8>8B0<416<@94A28<=084@8<A04@84<084@0<40=8@<84A01@9<6B<058<84A084<0@0<@49@1;<54@09>068A<@82<58<@41<A40850<9@1>A48<09@6A84<04@09<94<0A58@=1@4<08<048@1<8B48A34=84=0A0<:@4A048<=@07859@=0<@40:481@=8<A40A08<504=8@@8<156<0@8158<B=@48180A4=0B4<84<@8094>0@<08A6A904=90@>409<5@<B480@581<6<0@8@<1492A<8448A<0<481@814B<<A04:@5<906<90@90@<4094B<4@9=1A<418:41@=08<4@<0@86@4<189<05@7@8<0<2A84094@<4<@81@91<6<05A90@84<84<0@940=@6<8@00@48<<0A5:@9<24<@814@9=410<48B840@=40A<8A41<8=@84050<8@285A<8=@14904=A4@0:=<4@0808<@5@?940<58@14@0<8@840>0<B8493=5@@09<535<A84@08<8=40B<9@40B<149=28@40@49>85@<048<0@06A<880<4@5A80<@=284=84A10?48A<58@040B<8@8=148A04<4@=800<4A891A5<>480@@92<45@0=808=B4>085@@=48395A0<",
+      "851@=@=:404B=0909@<4<048A8A04=4<A08>85@0148<A@1<969@=60<841@158@<40@<8@<384<1@4848=1A0>8A4B408<8@4=0<@850A940=04=:@60@=88<0@4@0<688@41<0:@=54<8A0=528@295@<@>084508<@=4B098@<400=8@4480=@<5@83A0<48:@40<6@<80841B<@=41918A=4<084@<84A00=86@4@=08@509<:0@=4@815<>19A44<@088@6<104<8@0>@8450<A8A941=<@840:40<A480A<0@8>5=0B49A<480:5<0@8<@6048<0BA048=<42@81A9<4<@8414<0@885@1>084=@A1<:4@960<>40A94<@800A8<490=4@0B48=@50<94<:0@81<A4>8@5048@=01@86<;<40A@0<84<41@8850>@0<8A4=0B485@=80@850<=9@06805@<04<8AB=0484@8=0095A<@48=080>5@4<@08<A0:525@=84@<80@:50<8=04@<08A658B<1059A<80<4A>@084A=51:8@<61B490=0<4@9480<@=0A84<@58280@<5681A<0<84A@5<09@<8143@<48<95@040A8=840<B1>@84580@=<084A:@4<0@5<08<084A06<@9B80=44<@808A42=@=18484<A10:4<A<0@484@82=06@=9@9>404@08<8=40@=08A47<0@8<049B@480<9@=4108A<4@840=<@8401<@84942<@60<@84@>1984@=0084@<=085@B=08495@=1480@==084@@<4090@?95<A58004A<8:=0@448<2@@085<A41=8<@84040A8<8=50B0:=@40:@<4A048<<@0486<81A84=A08A1>4A<49008@4<=480@52<@8A814<:@4<0<08A404>9A4=@084<2@8<049@@8<0487@<11A84=0A=58<84A06<18@@480=90@<48<1B448@=2<480A1@58<@0<5850>@9A<804<904@0@48<84@<35@?80940@<084<A@<804<3A588<0@408@5>A58<05A<08<249@9<@24<48@0@04<908<4B7@18<9A0>448<@004A8<<085@@<40:<480@09A=4@<0584@=92804B<=5@808<14A@841<0@8<652<@8@84<0;<A150@84<=40B940<9A",
+      "841@<@<780418?@0B<58<8@040B<49A<480841@>409<@=9@048<04A@8<16<48@040A<81@4:<<:50@84<B04A18<0=A48@08<5@860<3=A84<@84141<A8841<@0@9<5@=048=249@59<@084B0<48<A0@184<<@08624@=99<41@8=4B0@580>4@0<908<5A=2@84>5@81@0=4:8<0A4084<@4A92=@<804:4=@01@48<52A<9<805@80<7@0@8<45<@08<;4@1@438=4@0=880<@4<8B411<48A@582<8<@25@04=8<408A4:=@00@84=@08<50@=4:8<4B149A0=<408@0<A85@15<89A04<58<0@<48B02=5@84:0<@84B1<<@840A0=845<:@0@805<<A40980@<414=8A915B<04=8@5<@18<@:40A90<4<@582A40<9:<@04408B<09<4@B48=08=25@0@=8448@0<=04A9248@<4>09@A84<0<0B588A<05<5A0:806A<490<@0@=84B<850@=481<A04884<1B18@>441:@<0:4@<8@0<5A5<81<0B485<80A8@5>0A=804680A<04<9B<0@4804A<8<850@@2<859@04<4<8B14A0<80<@94;5<@1@084==840@9@41<04A=8<08@5B9<405<09@=9A504<80@04<@9B048<8A1<6A480<80>@44<@91<A068194<@0<8@484<1A4@0:<B84<1=1@58<04@;@904<9B<044<A81048<@A94<085A1<0<84@=@08641<B8580@<@<8250@4<881<5@=4B802@8<5850A<5<@81=:40@@0<488<40A048@?=1@48@80=45@<81=490@4<0A9@8<400B48=90@<60@5<88=@41A8>04<608@508A<84@?0@8<050=84A<05@94B08<482=A<4@;081<@40A84<@<5080@8<4=840AA2<58950B<4=@81<1@84A:<500<5@84A80<842=@>58A080<5@0<@85A940=4B0<9@904<=08B40<48A5@>0884A=11>@84@48<29@40<61<@8<915A15<@8@84<1=A08680A4<4<:1A8=4B018<5@@08<45@18<<5A1:<A0494<8@0B841=04>9@90@<4A048<8<1A458B<02@=48<481@0B<48=481@@<581492@<80A<4",
+      "4<2@8<084A@4<808@50>19A<4940=@A0<78<B48048@0<0=8A5>850@1<8B4@508<8A<4240A=9@<804<4@828@14<1:4<A40>A8@0<589B1<5>490A084@<4<@804@0=8A9<04:05@<<4@810<86A8<A70B480=4@0<908?@4<049@@429<6<8@0<A40808=5@80A<414@8==A1585<80@90=B4@84<049>0@<@4801<@69A08<4840A<5<:@0A058<<@04909@<484<0B94=@048A2<=A049A08<40<49@<A814086=@;40@<@0<495<@90B<195<9A408@40=058<@40<@940>@8=850A0<@848A04<@69<1<8@51A=429058A<40<8@8B0<4A084<09<@44<08@<@618:4@=10=@58481<A=08@4B4<818@61<94=@0=@815@806<40@=82<48A0@<49428=@840A<A<481<9@15508<@<@04884<A11<B85A950<:4<0A40@=9A814<<@4901<8@4>840A0<8B55@=9091@4<@41<8B<04804<8A82@=44@80<<94A10=84@48A0<@24<884?A0<@095<1@86A4<090<85@9@4<0480B=A9<040@4<8=408B4>9@081@5<048<@93A4<4A<80@=408<81@5419@<=860@@<0:40A<4894@<08@4>058A0=@0<843=85@<40@8=8A5014<@84<09@8@40<@19>541B<8<618A9@50>@8<400=9@58A1>4<48A158<0A1<@48@049<50:@<@<4808@<1504@<8<916A0B<48<4A90;04@<480=@@<804<508B2@=484<8A080A<5@841<@=0848A40><0@58148<@78<@149A<18@04<<19A41<48B@5<08<0@488A1<41<48AB580<49=@1@084>68@=195<0@<@0840<4A84@=81=870@:40A<0<@48A18<4;1@4=@<59008<@4<580@4@0<8A08<4=40@88@=4049@2=1<49B24<8A9=@40<@40:@80<5508B<4@0=884<B028@4<=168@@=90494<2@B84=04<0@81@95<=0@95@4<80>@1585<80A084B<90@<4@=1956A<080:A4<<48@1804<@48<@0@40>8<A9061<48A91A4<4A:<0@904>9<@25<04@904<8@",
+      "<05@88A05>A<80448@<124=8A@840=;40<@<1@850B<484<8A018<4@80@<5<A5084<:@1B408=4<0A8904=B@6<81=9@050@84<5<B80924=@<@806@805<04<A894@?0<09@5@804<5@<1;2<48@>491@4A0<9804@<@8<401<@:4:40=A<8B15408@<@=4801@<6940@<8<83A4@=48184<0@0A87<<@804@50<:8<4B140A8=08=4@A58<1:A40=08<@44<09@=0@6914<8A9B4<14<0@9<8A05@086<<4B0840=8@0<8@4A:4<18@14=0B9<5580A<>0A4884<0@@<681509<A@:40<8@<410<A95<40A8<0A489<1A4@:5<04@80<04=8A@084<9A5<048<1A0=B84=50@90=@:5508@=<A048@84<284>0@0B84<<84@1A4<095<29@80@<4<1A5:18<@4@48<05<08@9B40=A<048<0@869@5<148<0A05:@<04@9<A1=48<80@48>40A5A9<0480A<=482A@=78080@<41@<48<184A4<0@89@<3505@8<@85<0A840=2<84@<0@854B0=885<A04<28A@8<04=69@180@5<1@4<8<81@44@<808>41@15@<8A096<<5@828@04=4<:0@18<B5A04<80B=85@<04995@0>408<@<84A0<@58014<B8;1@4<@<804490<AA408<4=B0909<@4>@840814=@4<8A0084=A=0@868A14<B5<08<2@5884=@00<48B4@:0=A80=5@0>840B95<49@<0=40@89<41@4@?09048<@<80@4:0A4<@<581<491@18<@5A048<8<A404@0>9@<4902@84<=4A0880=A4580<@81@5<08<@54=81A=B480A50<8=@186058<@@850=8<A4040=A9A<51804<8@<0:A48@04>48A<1<40A88<@40086<@5@90=B0<94@805<90@?4<480@0<7@84A<800=9@490<4B@840<=5@805@0>84A<80<824@1<4@:@480=80@?4<4@098@4<0A184=4>09@28<A4@94<04B81<=0@7804<8@9=0@418@4<=A804840<A40>@9@<5:04@0=8@194<0=@8584<0@<85A37<@09A058<940<B08<A4<@850<49A258>0A0<A49@158<8@0=4",
+      ">5@804<:0@@80<60A=58904A=084<A418@<8@>14@=14:<4@804@8=081<4@B<40804@8?<83@4=41@8@8<404<90B81@=40A4:<A81<46<80@0B48<<1A4884=@1490@<<5@090<85A8@6<0B0=84<@914A4<800<4@882@4<491>@1>8A48A4<2@0<48=418@58@0<51@8<<@94086<0@0<4A8@90=5<18A68=A404A1<8@840<14<:@@094><B08484=A1084<A6<@180A<48@480=9>0A4<048@69@<14A80<<85@180<4@A60<80=B84<48A24<B08@14:<9@1<408=4AA<4098@14>48B<0=08@504<8@0<4@95@08<A18<595<0@<8B404<81@904@<A8<60<@19504@<8<195BA80=414=@94<@808A40<A850<>1@494A<80841<@0<8A450:<@84<A0@814<<A4191<@85<940@9@=410<@85408B=A40<8@<840<0@86490=@04<@88A42=48>@01<84A<5@1:@058<8@0=4<@816A5<8180A4<0:4=@4<0@8068<A@<08450<A8=9@509@40<5A80<8<04@=05@9A4<:008A=4<@40:@1<9584B=00<94A490@<06@9<A<4084@8<0=90@590<5A508A=@5<08=@284084<A9<@50<49A0184<A@=0:44A<0890@4<A<048<9@164B<80048@=804=@8=06@4@81>A4<91<04@808A<4>418@@8=519<@050A4<8408A<0B48<=81@4:<@50408<A@4<08<@84251<8@0<4A984@0<B80<405<@9=@84058A0<814<A@=0:44A8=0096@<<409@A0<488>@04950@<0<A48=@480@08<469<1@@48<150>8A=@50818A4<8<0B4049@<<860@@2=494<A908@0<441;@<04<8A<8@508@0=4B<409<A80440<@905@8<8<16@A84=0840<@40@8<1:=A4<A840@<419<805B40@8<A>50895<@10A8<4>@08480<4@@48=3184B<5<@0808@4==04@9A=0844B9<0:4<0@80@<4<482@@=0480A48<49>@1@8=142=5@8840<B41@8<<@8500:<@45@8<084A1<@=048>049@4<@81=481A90>@4B904<0A4<9",
+      "=0@865B8=104<A9@904<8<40@25<@9<950@@<8415@08<90B=45@8=0<40@819A4<A0<848<40B<41A8196<@@0<858<A404A80<@<480=0A4:5@81<18<B4840=A0B<8494@=1@084=>840@4<0A87<9@1084<@=0@84@4>098A04<<8@151A4<:A084<84<@14>08@B095<4<@0884<A0<@1:5094<@0<@5880=A44A08<<860@A48=058<@1@408=<0A580@8>4:=40@<580@@04=:9A04<08=@44>A81B084=0:4<@4@<818<1A5=5@0858<A0058<@8@42<@>049<1B94<A81481@4=084<@6<0A8A5<82A08<45@08<8<@42<850A16=@8804>A<8@404@29<0=8@4A5<08=49@00@>954<@09804<BA806<06<9AA840><0@485<8@08@2=5814<AA:<40<@8154<1@805B8<<@509850<@A0<8618A4<4<9A10=4@942@8<A81<494<0B<@840580@=9<40@@09<40@<58<4B90<5A8240<@80=84@8@61<B80<406@<89<41@@9<41<@085408@?94@<0@850<=08A54<28@1A<68>@84084=0A4=0@9A048<09A<50B9<4=840@6<@80840@?@1<48<@842@50<960A8=8<40@08=A4084@<5<82@A0=4884A=0=@0955<8@0=409@8A<2508A4<@05<8<08@54<A081A4:<841<@A8=40@<4087@8=090B4<04<8@=91@51>A9494=@0@804<508<@=@418481@<@1<69048<A<@5819<A05=148@1A84=8<0@548A=0@4<1:4@>81A04<895@1<<804@1<8A495@0<4<0A8=048A0@9<5A8<42A<0484@80<:4=A1<058B09@<45<;1@0@<58@408<80@=5<84@0<58A24@0<8@9<0580B4=0<58A28<A4@186<<A4805<@09850=A40:=@<@0489>5@0@8=0404A8<4@1<9<4:@0B841=80<4A1<@84@04<80B=84>490@8<@50580A<4<81@<@483@50<880<A418A5<81<@4@=4280@84<=508A4:A<1<491B80<A519@6<@<4804@0<8@<480=480@1@=49480A<80@?54@<81<184@94B0=@80<61<4A8",
+      "81@>4A=05804:A<=@58048<0B@14<8:5@1<48<@00=85B<@0940:5=@A1<484@82=8<0A4=5@800=4@94A08<80>4@<8@16B48<0690<A@<9040A<49<4@80805@<<85@080<5@0A8<4@408>5<B1907@9=@94<0<A8058=05@40<@881A=40>48A58<A0@581<<@049=8A145<0@8A058<078<A8@<4004<8@<05@99>@40A93<44@80<80@<44@=80<50@8A840?0=:5@>A08494A0<@1<4:4<8@1084=@084@<4<19A@4:=0<2@588A<048<40A=1@864@8<0A824<04=A8@<419>8@4041<8B0A9<5842A<0@<95=48@0A804<4<A29904=@85@<1A<4180A84<40<:@<81@6<80@414<8B@>8509@40<60A<9085A<@48<050>8@9<@16<B049<08A5A4<089@5<24>08@08@4=@195<87@<00@<:5<840A4=1@81>84A<40@940@8<8@=34A84<0=84@280<5@0@8=54=B08A408=0@48<@50<9<0:4@8<A1448<B180B<4@942=<@14905<8@4<8@1<0A4:4B18<8=40A@58<009<@4@<4:068<0@80A4=1@8<5<40A88@42<@<04818@=440=8A=4:@05<0A8@8<051@49<84B<0>084A=184@0@58<4<0B8A9<0486@<05<28@A490<<85@180@<50A<49<850B81@>40A<48A408<4<8@1084>AA=048<B81584=@041@8<81@5<4@8<00<48A<:1@4A4>08@9<51>0@85850@=0A4<84<80@480=A@4=:00<8A5=0A488@40<<8@0540=B8840<@1@94<A=49108=5@40A8<@=9068@4=0<40@81A86<=4@8149<0@8=0A4B04<8941@<<0@58A84<04<:1@0@=9409<4A@=084804A<4@8=0<4@298=A601@4<9@480=<80A440<8AA0<840<4@8851=@59@1<=B840@09<4<B48135<@88=04@58A0<8<4@105@8=48>0@A08<4<A069@:4=0<481A90<@44A08<2<@580:@<4@=168<A48085<1@508@<0?A48<048@4A80<:4<@1@80<581@>42<4@94@81<A8<40<508B<@0848=A41A05<8068@<49=1@",
+      "0<@5980<@4A48<0<940@7@18<840>@19<@4@<850<A40940A9<A481<9@2=50<A4848=@0<049@04@8<4:=@0A<5089@0<4>184A90A6<<A4084<8@134<8@@80=4@0=954<0@884@0=<B940186<@0>9@5@8<52904<@4A08<<4@098<5B141@<81@:4=@8<04=409A1>A488A=06@048<<49A0580<@248=A<14A88@<14A804<5<@808<40@18A4>@50<84@<;1<09@4<@90540<A8084<@@508<8>A4140<8@<:0A414@=8A=8418@50><408@194@<4<A18A19<58B<40@4<815<80A8@04<18@<6=15A81@48<5<8@1>0A4984<2A@80<4@0=84:A04<<4@084<8A1186<@148A<40>9@<9@058A4<0A<049840<@1A84<49<@0@<51:<0B85<580A58>@1@04<89B04<0<A94@<840<419B08@>47@<08904@=<8A52904@=@<8154@0<805<8A814<@5B80=<80@5A4<800=A4:@4<900A:<4815@<=804@4>A0860<@8840=@A840<<A;400=@84<@58084<0A6=0@8A08?408A4=08A<4@15:<<48@05@=088<05@84@0<@<3851@4<878<@0<094A@<4800@8=490?4@48A0<<60A848<0@9<B40@04<8349@=<@096<A04;1<48@A08=487<@058@0<0>84@58@0=A41=8<@78080<@424=9@4<:A0@14<89@04=<9@15<4A91814<B@=0586@80<19<@40<48@A4<08509@==8@509@0>49<0B4084<A@490>4@<80<0@58@408==9A15409<@0A=488<4@20A4<84=@80<815@A481<90>@480=@44>09A@94=10@84<<4A09A480<<15@908=6@4<@908B0<4A08<5:A04<<842@04<@84=@910@8<48=4@0A0<58<418B4:@0=85<A0@951<0<@84=084A4B0<8<A48218@4=80<A44<:1@@60<90>4@8A914<<4B809@<04418=@84=0A580A<=0@:51@5<8@<940A<48040<@88@35<08@=4=480A084A<A>084<@94084<1@41@=::40@<A0<85094>@<@8404<B18@4<08681<@8<A52<08@41@48=",
+      "0B4<9:<@14=904A@4<80408@>8<@24481<B@4=80=15@90A84<8@40<5<0@8<4B8018<5@A08<6284A<8>@05408<@A5<90<@0498=@41<@40;A18=4480A<04<8@=@85095<0@B04<90<A84490@=50A8<8>5@008<4@<A834@40<9<480B@068<0=@489A0=458=@0A184=1;4<@8@<044=A80=40@94<B80084>@A0<48<@916840@=@1<958@40<1<84A<40B958@<216<A8=084A8A0<44=@80@950<850@<0@<48408<A<:@14A=481<804B1A<84@?508409@<84@<0A8<046<9A104@<88@15<<049B=81@550@9>A=8400@5<984<0@84<@0A82<4<@4090<94@41A8>A08<5490@=<@4:084<0@2<A5868<0A0=8A5=@58290@4<@41<8<@916A5<81804<@4<0@909A4<0B4<8418@=@=185=8@4184<0@85A>0@=28448<0@<05@90A84<A4<8018@=4>184A9@41=4<0@848A<18A04<@4=09<048@1=8@6<A482@184=18<@5940=@4=B08<@84241A8<04=B88<41@@80=54A80==048@84<@10:A<4B=048<5@81@<1481@:<548<0B904A<18A4<408=@=40@88@<25B<480<0@86A:40<9A<404<1B8048=@A49<0284@<50<:@8=A04<@05841>9A8<A05084A<@58<0<@04980A4=<84A0@50<84>90@1@<840@8<4A4<905<0@881A4<>950@8<4B0=804@40@=9@480<0@=950B84<40=A8@90<5=4@819<40@<A158A148<08A<56<8@084<1@A=08404@<84B90=80<7@<95@094=@0<8B14@048<4A0<92<95@=91@4A48=050=8B0<@489@50<0>4@8A8<144@8<1=408B81@4<A84<0<@8249=05@40<@815@8=<0@848<14B@850<35<@84@9<0@81<4<48A18A40<42<8@0=@4:0B5<8@=084=481A58>@1:0@5<<084@95@<2480A<1@<84@<508<@90608@4<:04=@A4<914=0B82<8A491@4<A85<0=409B4@>089@0=441<8A0<4B9<8@40@590<@1=485<@80<A905186<@840A<",
+      "50B<904<8@A840<9>0@4<A850=0A484B<818=40@@90<5058A<A81<5<184@8@40<06<@84<A915<:1@<0A488@0=4094@<@6<80@1>494B08<<48A0184<A8=@1424<8AA08=44:0A<8=@40<@5088=04A<04@8@68<049B1<0@<84<@50;48<A00<@84942=@B094<A<1849A4<1<480@40<@908B4<0=8@490<4BA840<4A1<8>4@9084=B0<A41808@=6@084<4?08@528@<@40<8<8A148A>410<48A6<9@184<1@1A4<8A814=<0A95@14=94<09@84=@019@4<=A8060B4<8=5@814<80A@824<90=@4:4A=0086@<=084@4A<09@<095B049<0=85@48?@0=4@088@0<449B<00<4:@=A804841@=@1=58=@5828<@05A094<480<@06<A806@9<41:<@8=0@4<@408A8<405<:@0<904B04@9<8@<04A14=8=48@080>5@A950<0<A854A0<918A4=@=815<60@940<8@8@5<0<419@0<@4980<@64A8=0A:40<A4<911=4@980B4<<@805480<A4<A81<0:4A084@<8@0>4@5<18<184B18<@5@408=8A4<04=A09804>A0@84<=41A84=@80A8<060A<495<8@0@058>=8B04841<@408<A1:@4<8<0A5<@480@5<18=148B@4<198<2@408A4=4A8<08<4@058@1>@40<8<084A0@=:49@4>008A4<@1<955<0@8<480A@04<92=85@4B08<<8@0484=@10@=58508<AB840<<4@808?0A50B5<884@0<A=841<82@550<8@=4@18481A<80<5@A<6910A8<448<1A=41A9A084<8@4<00>@94<8@40@<9340@4<841<8B861@<4A<08<085@25@8<9<1@4@84=0A0=84148<A8A40>=9@404<1@84<90@04@8=A0>49<90B48@4<09A04<4<8@1<048@@9<0524A<8@8<408A40<6<18A14@<8=09@46@80<@<48114=A880B<4<:05@=841B0A8<44<0@990A4<@4<91@<804:1<4A<41@848@=01@69<<1@588>0@44@8=0A840<04<9B@4<08>804@4<8@11@48=90B<52@5<881@4<<81A44<80B@4>90",
+      "904@=<A086@4<0848B=10>94A=481@40B=91A48<@8<408<0A4B4=800<@58481>@804A<=@80528<@4@481=<A0484<A80804=B84@0<<A384@84>10<85@40=@8069<@=@049A=48058@0<90=A480=@50B94=4=@0:A84<0<408@@490<=84A18<14@1B<8440@=:2<8A48A04>40@<9<850@A5<80<480BA048<4<1A818@<48@>41B481<086<A8=0A44@=80<0@586@08=A4<09084=@8<@41<28A4@095<0<A84=840A:4<@05@0=80?94A85@=0@0<94=@408481@<8<@61A4=09<@09441:@<084<@@50:=28<@4=@8418=40@40A<81<48@85A0<@9>414@0<8=18@5<480A4@28<A04>808=A48=@40A=418850<@0A<84=8@40609A<4=@0884<A2A048<<904A1@8<5<@852814<A480A<@4=180=@84815<@<8A044<8@00@<5:@408=1>8@4<8@52A04<84A08=85<0@409A<8B0=51<4:@<9@50A4<09>0A844B0<80<84@A840<84=@19<50@@4<834A0<8=08@409A4=<0@49A48<09@=040<58A680@<@058=28@<44<8A094<0@<@14:0B<84=814@94A0<@04<;4<8@0158@<<068A4:@<08A<04@<048@815<0A<854<A08=48@0804=B4<A08A84<1<@095068@=80=5@@481<>8A418<1@440<8A1@4=9<08A40B<48841>@58@0<@=580A58<040>8A=9A058@15<0<4@84<B088@<41084A==408@A19<4=18A448@<094<0BA=0490@58<81<4A4@90<1:@<5<40A9@<48040=A8=A84118@<58<40@B408=480=AA<8608@41<14<A9=0@840@<84@14<8<814@85@0<6<8A18A04<@8<15<49@11<48@40@=:@4=18480@<<A4810<94B:0@<4408<A@=4809@<04<50A809B4<90=@40B84<@<40;680<@=4@90=80@6418=@04@8=8A<40A<409B90<44<81@06@8=<15@98@<4028A<5=14@85<80A@4<918B04<8@<60581@<A04<;<490@0<B840@94=@=085>841@84<A040A<9",
+      "841<@A048=4@<08<:@411<8B4A419<814<@6@<080<8A4<8A5040<9A8A04<1>5@8@48=0=8A04<4@0:91<@5084<@4A08=A<94018<A4=048@@<04:85A1<4B8=06A<80A80=4<084B1<5@984@0<@80<5<0A48058B<5@=828<50@0@<58@29<5840A<4<B80<940@8<A60<40@:40<8A1@9<4A840=A<08550A=8<490@8B=40084@=4<@18094@==419AB08<58@<40<8@04A518<0=87@8@4=040>@84<18@84>@1=B80508@4<A14<858>0A<48A0@048<9@0<50<A4:>@084814<@A:<504=A08048A<8<A05=48@04A08<@0<58084?@4@=18A=490840@<08@<4>185@80@<5@:50<14<A84<08A=@950@058<>904@5@<080<8B495@<0048<A916@<<@048A8<044=@90<148@8@04=0;<@44<A18A49<0@184<58@=0=408@8@?050<4A848>@0A408<0A8<58<40A=1@4:1@48=@08<5<60A848=0A8=@40@84<12=8A45@09<=1@4884<0A4A<180=@84@094<860<A<95A0@<15808=@4<048A84@0<4A8=2=840@4A0<:0<9A480@4<@4<9114<A88<05@40A8<=@905B94<050<@80<86A@418><8@048@4=1>A04948<@085@0=@08<51=48@<48@0@804=1@4>840=8A8=A044<A8004<@:904<@@904=<@825509<@A4<81=B0488<@05095@<14@8<<@904814<A4>0A9@9<40@85<024@8=8<0@45@<18<1:4A5@8=08=@05>805@@059<04<A8A048<8@=04480=A0>@48<58@181A6<480=@A4<09<A4800<8@440B8==480A08<A5@=0498@4=0@508==@:058<@50084<A40<@8<807@@491<5@<8080B<52<4@8<A08584@=2B084<0<4@859<0A4=08A<08@69A<4004@<8@942=94@>0@=708408A<<@18508<4@A8<044<8B01@4<883@4=<409@4A81<80A<428<4@<40@8@<781<4A815@80=9<0@508<4B@04=81<8@548@<2<A408A418=80<4@84<@04@81<184<A=0A4:A<095",
+      "A481<80>4A2A4<8<80@54=@800A9<480<4@<40A868@0=@<4828A0<404@:<B8<414=91@<04@8B04<8<48A11<@844:=1@8@04=4A<800<8@5B14<8<816@94A0=<@508@8<40349<A40@8<8=0@6<4@088<5@0@824<60=8@1@9<558@<0@<429840A<0A<94<094@@84<014<A8>@08580A4<4<91@<@09640<@8058<@8<A40@:50<50>8@A<850<@41:840@<08A<4850@=<@518@=;4019@<440<8B@58<01@?848<40A<0A4:580@<14<A84<@90904<AA804<>@905<5A918@14<4<80@A14<808=B4@48<01<B4880=A4<940A4@08=48B=1<@408@<095349A<81=4@48A0<904?@<A0582<8@4@5<80@8<14>@8400=4A840@8<942=A805@=5@0<8<9A041<84@B4<90@<490:1<4@1@8<4481A<=4A085<@91904@<@41<8<@80419<4B@518<8=B50<A805184=@60<@850@8<@<804=805A94<A00B5<8@5<80:05<@0<8A458@1<<A258<805@4<8@01B48<@4<2980A<48=07@41@9<A84<1<A:0504<@858<0@<40A8@<84281A=40@48=50@8<8<2@5A4<09<A940085>@A048<<68@108<4A8@0>54<@18840A<<0:4@5>@08A84<00@=94A48>0:<0@448=0A=0A480@49<8<16@059@<=A40848@<0A0<848<05@<@428068A<@1<8558A<0@<41950@8<94<@00A8<4<806@=18@40<48B5@0>8@9<4085A0=41@=:<A8410<49@A8<04852@<582=@A0<85<B8400=5@884@0=80A4<=:40@0<9A44@<91@40<884=B0<840@@<0850A;4=50@=80=48@841A>48A<1@0=48<@904:15<@0<8@448A1=A5<80<@0481@5<94<08@>8@05@094<84<A1<40A958@0<@<4801B8<480<5AB04<84@08=8=A0408=5@<49@018@=4804@<4@=:0=680AB<0498A42<@40<9<0B8518<4@5<8@1B841=0A8<481<4@4<1@9=4@9258<@0A<6080A84<850=A<0@94<@950480<@0<A84@4<1;816@<",
+      "<8@050<4B881<4@A68<14A09<5<80@@40<89A<60085A=<1A84@9<1424A8=9A5<0<084A4<0@8<@806A4<909<04@085A<40A<9@40<81=68@8@=05408@>=8@418@5<14<@09A438<08<5@=08A4@=841680=@805B=0@<85<4A18195A<@08<584>0@4<A80<B058<850BA48<14A08<0<@6880=@4A148<0<A488B<14=48@1480>@841@<1@8>440=9@A<508<8@404<8@180<4@05@=9A840<>A094049@<8=40@A0<854B0<8<8@5281@4=068<A=@40948=B0A<084A094=6<@800@4<8<83A494<0A084<B@4=9040;@<9<@05=@14808@4=4<19@84<@0<@619A08<484<1@409@<09A<5<@078A=490@91<48<@40<A408058A<40>8A08@5<A08<44<0A884?0@<@580<491@8A4<0A<08518@4<40>@9914B<@=8414@0<8=8A0504>8A0;<4A80@=5A580<4<1@8=A48006<8A=A049A08=48<5@059@0<904>A@904<<4:A03@=844<@08409A<@:4<0<5@098<15@0@<848@<6109A<4=40@9A048<4<80@A81<48@<41=348A048@<4<A09@=418048<B=@08468<A180A4<=84A284=0A4@0<81<@85@184=<408B4@=098<4A0@09<408@4=@8<403@5<9=18B44<08@84A0=<914@1@4<84<@8182<@5@481>85<0A40B9<0@4<8=90@4A<9500=4A8@08<549<1@8A04<<5B91@=094>4A088@<41508A<094=A5A<8180@4<14;<@<90@4@>418@=850<0A964A<09184<@840@<8A4<0A<08505<@948@2<=185@0@5<880A4<6<8@1@9<15<409AA18<48@40=6<09@04<A8<8B50@08<4:<A505B08<=841@04<A880>A4<@9404<A19184<B@608<=@1485<80AB0=94084@<95A=0@<184<185@49A<314<@89B40<5@28=8<40AB0=4908A<4<48@0@<4804A90<04<A980@?4=905@=91@480@6<1A4<9A4<804<81B2=48A4@90<84?@0<0@49A90<48@<1504A8=B04<9<:04@4<8@0",
+      "A1<84184@=4@1=88<@60<480A50@9<A40<8=@80408<7@8<5A0<@50809<5@90B<4A409<4<8@0A840<<085A4<@908A0<404=B98@05<<0A850>4A8A4:<058<0@4A8<1=40A881@4<@8=040>58@0@48<8<0A4=4A08@8=70408=A85<B0A04=818@4>=@9055<08@A4<18<084@8B0<4096@=4<@81184<A50@9<@<158<4;@08B<040:<A4@490=9@4<24<08A<0@488<5@004<9@=8B05A184<4@0>9@=418=1A8408<5B842A<4@9<00A84<@40<9=1@849<40A48?A0@408=;@<40<14@808A>54<80A@48<09<60@<90B40@<5852@8<0<8@49A41><4@:0A0<48481<@0=48@@9<50940@<<@83440@=::@4<00<A48@8<05508B=<428A:@0<4@<94114@8<<05A849<1B@05<95@08==8B0484=A00<94@0@4<94<18@:4<A0A194<<9@0408@<4A04:<<581A8@=414>0A8=8@4240<A88A40=058<@@>085<@80619@4<4<1A8A4<80804<A@=9144A08<<8@61804=@04<@8@4<09085B<=1@848<15@6@8<08=1B4@48=1=058@5A=0808A4=<058A@80<486<@04A81<0=@580A48<@?058=08@585@=049<1@=48A280@4<0<48AA8<054@1<991@<54<1B9@4<800A84==941@1>85@<5@0858<@1A048<8@0<481A<44<81@<40@91B48<A8=501@8<48<A50>40@8@841<40<:A@194=4:<0@95@<00<4A8<@084904A<06=8@4<B18@90<5<@940<@94140@8=8<40B@50<80:=A50@<58=708@@84=040;@=9<@0450:@<1<@94@94<1<A04884<0A9@0?4049@<@<48058=0A=0@48@851<14<@840:<@=A0848=A4108A5<4@0<8@=804<069A84<B0<195B85<@04@0<81<@84A840=A1=84=580A4@0=8085@<:<A405@80<8<05@=4B800:<@5A04=8=8A0480<6AB<490148@<4@1<:A94<0>A80515<8@80@4=4<1A9<418@A84<04B81<0<@4880=@650A9<@48<1<904@8A<040<5B8",
+      "0A<84=840@@40<:91@4<5<8B19<40@<81A40@?4840A9<@48<0A50<9<048@0A84<48=@18>A0468<@0<048AA490<0=@498@1=40<84@@1<85590B<84@=2<@4099A4<0<40A8B<80518@4<40=8@A04<89<A50<80A424<8@4@80=0B4=9=8@4080>@44<09AA580<@9<40048B<40A<88=40A<@194@8=040<94A40@8<8B4<0=52@84<0@985A<00B<94<185@@852<0@84<=2@85690<@8<4B0@5<08:A0<404@9<41<@8<851BA=940084@<=408A41A>89@<40@<815A18<40A48=48=2@8<@50<40@80B=589<0@5<048@A48<048@2=0=@49840@>A0<844@9<1=940@4A0<890@4<@4<81<861@1<9@4=9@425@18<@5<080<8A4904<A1>85@=91@484@0<5@<80@04<9A<048>49@081@=40A68<58<1@=814@048B<4A=80@14<89<@159<06@05@<8<84@0A0=854A90<1>@849@14<40=A8<490A@84<008A<4@0=48<408@8>5@14@90=<19A4@5<828A04=4<@09085<@@14<814<9@5<:@18A04>=8@049<@40<940B@0<84258@=4A0=9<A04;40<8@A59<08<@05184@<58<1AA04;<>48@00<@588@1<4A<418>184@8@0<449<@104A8<0@58<4<@0880<5@A48<1<91@68=A14<A850@148=480<@24<@948A0<9@4>1@<085<084A14=@8<0A4:58<A0A<8140@48<850=@058A<4<@0:8@1<4@8?41<049@<A841@840=4<1@904=8@92A<44A<18<4@81184<BA185<8<1@4@4<81=80@4609<A0<A4:8A50<804<A@8<04<@3484=@90148A<80A5<<80@4048=A4@=:0@<508B8<154@9<004@8<8=14@<04A8=4@090<85@4A<81@80<6914B<:A5<0A804<<591@0<@9440<@80B58<418<A=81@48<@50A4<18<814AA<41884=@040@8<1@9>4A8<52:40<A41@8<0<5@9=B80484=A05<:1@18@4=<A085@04<818<4@4@80=@50>9<0A848<4A0<A48128=@494@0<408<B@<048",
+      "A08<4<8@509<41A04<@94B18<1<@84@815=408<A<A42884=@0A084=8<@050A4<8<429@48=@0@914<6<@810@4<881>@4<493@4@08<<8B41168<@@=40880=A42@=958<@40A941<408<A=41@8;A50<@09<414<8@4<0@8=8@505A2<880<4@048A<@=580<8@050<84@4A<83@50<8904@<<9A049<0A44@=08A094<<4@81284<@40B=8@418<8A<40<;40@1<8@504@<89<0@448<1@<A483@096<>@804@508<0<@78804<A58=@04<B80<14@8850<A1@94<A8<04<4@091A94<40<8@:<1@4A84<0>591@@1<488@5<0480A=0<A950=@84<095@84<@0A;41<4@0<85<81A@0<49=4@800;4A<8@0<5:1<@4<5@914<80AA804<0@5<8@48=0:<41@<@04950A8<08=A5<@915A8<4004A:<4<0@8804=@@91<504<:@4A80<8=A40<04A99@0=548<A0<480@0<A48A078<0<A58408=@=80@4B4<908A50<@<0488@=05084@?<4A80508<@41B=80<59@940@<@9=40<A915<@18604@=8A084<48=1@8<4A014A=84@90<@=08480<4A=:4@0@40=8<86@01A94<40<8@9<@04=084@4<A80A61<8094@=8@<05@<084=8@41609<@04<B88A41<8<17@@4<0858@=00@48<<1:A450=8@<@049048@>@84<08=A15>@1840<95A49<@084@3<A04<958<@0@<805840<B0@58<<1A5848=1@@187<<@09585A<00<4@9A5<08>@5808<05A408A<09@<4<@490A4=080=8@4480=A82@4=<81@49<@600@4<841<8AA490=0A84<9<0@4@4<9150@=8<940B<4A804@80=@1=4:8<0A4194=@A9<144@9<090@4<2<58A<40A818<A48<06@A58<1<@40941@8=<A8410<@95480<A804@<@4=28A14<84>08A8A<04148@<<8@5040<9A8@14<<8@04A48>00<6@8A94<09A=050<B58408@=<408@0<48@@8<0550B=8=@850840A<8@=4148@0=2<8A4<078@A50<84<2A9A490<8@4<108<4@<0A84",
+      "=5@084<8@0@80<52@48=81<4A80<4@@<814=@48306A<8490@<0=8@490A4<=A480480<@@5>19<18@44<18A@842<0A=5894@=0941A<@04=848<0A0<B94>@841084<@4B80<<42@98<@40A1=844@0<8=1B840=84A96<@0@850==80@4418>A0A48<9<@40@5<194A08=804<@<8@51A4<290=8@40<4@949A0<A4:<080<4B<@194481@<8@<150>A49@58<0=048@5@80=0<48@A40<8<8A6181<A5@81<52A84<<14A894<0@4=@81@<48085A0?2A<48580=@<08A441<A8086<@<5@80A<8048@14=0:4=@80<@4<A0484=B80A580=:50<A0<B84<A40858=@0@094<80=B4<A04804A8>@84<05<91@9@0<404A8<<05B859<1@@>84050@9<8B=04<40@8A<842085>@@0<84:@40=048=A5>0@8<8A508<0@4A5<80<A418408=@08@4>0?5@858<0A<0@858A04<@48=0@4<185<08@8A5<008A5<>19@54=@08<48A08@0<4A148=09>4@=185@841@?@<4815@<0809B<505@8<@<:409A0<5<840A50<A8@18<4=4A818@40=08<5B4<0A8<@5829<@05A094<14<B8490<@<0@858<4A218<4@A491<4A0<8<1A581B48=4<80@94<@2@80=581A<54<1A8@8<401@58>=490@4@=19@80<42<58@<48A081A4<41<8A0@8=5<:@50840@=A=408580@=@08<486<0A0<A49<A580@<840<1@84184A<85>0A4@0=848A=0048B=9<50@<A049@0<94A480==8@4040=@90<48A8A0<6@148=:4<0@<A94119A<54<0@88<52@04<@941A8<=A840@80=5@<805<1@4834<9A480A<8@4<0<4@0958<A1904<@B<0850A94<"
+    ].join("") },
+    { n: 5, casas: [
+      "2@8<4=805@8<5A150@8=@4<099<04@@580=0A<8548A=0=06@9@814=1A4<8=19@584>0@5<A8009@4=8@<04<148@4<8A0A50=80=5@880<5B4@8<1A508<=9@0441B8<9<4@00@8=5<805@@5<184@<18<81A584A=10<48A@1:4<9@5<10<84@@9<15<40A840A8<@58=1>815@4<@08804A<1@=8484=B0@084<=940@5@0<90=A8419A=4409@=<608@@=4098@=4050@8<048<A<@1488=5@0@9=048<@51<80A414<8@A04<94@90=<1@8504<A8A940<4@8>18=04@=048A4@0<80=8A585@0<@9=400@<48519@<8<40A@90<4=4@811@5<8840A<40<9A@<905<9@4050@=8@=81494<@00A48<<804A<940A15<@940A8<@=8408@0<5@58<0=1@58481B<0<58A8@=1508@<4=@158815B<4<80AA5<80940<A@840=4=8@01A<84=0@58@08<548A0<8A<41=41@90<48@850>A5@90<08<A4@=480<0@581@5<841@9<=80A494<0A@<94080A5<1@8<5=840@@4<904<0A9=840A408@<0<@95A40<88@=50@8<51148=@=@40951@9<8<0A40B48=@8<04=1@484<8A1840=A94=@04<08A=8@04@16<80A94==@19549A0<1<4@8@48<190<5@41<@8<481@0=A85@95<08A04<<91A45@=908=40A@084<04B<8840>@@8<500<A845@90<=05A8094@<<085@@?0844@=1884A=1840@<4<:0AA9<510@4=8<0@95A<914<0@4;084<@84=@04@19<8<41A@40=848<A0<0@961@94<9@14=<4@9009<A44<80A@14>814<8@48A0=9@0<5@=840<05A94@<19=048@048A<8<B51@90<5<@519480@=90@<5A4<800<95@048<@@0>49=A48058A1<9<0@50A<94=905@B48<0804@=4<@1948<@10<48@A094<=4@198B0=4=@81614<9@4<0@891A4<@85<004<@98@0<4=148B49A0<A=9400<@849B=41<850@409@=A40<80@=58A48=0904@<<8@144<09@480=A0<8A4@4<91=@50890@4=",
+      "6=90@0A4<880@5<<81@4A5<819@=244<@80084=A<40A8@094<<519A8@<05@1;5<48@<00<5@88<A40<491B18<@4@048<5@0=81@94=8=A04@84<1=408@60<A8581@=@04<8<A8408<B0514=9@8=0@4=8A41048<A4@<08@149=<1A588A4<2@9<05149@<4<19A=941@90A4<4@8<005<@8@=194148=@80A4<=84@1@<0844A<0:1@8<54=@81A0<58840A<>940@84<2AA80<40=@58419@<<@490<A58048<0@0<B48940@=@19<5@=49149A0<=085@04<@98B0<40A4<8A1<85<8@50840@<5<91@9A04<<841@4<A91@08<504<@8@0=8584@0<491=B<A8411<4@814<A8491<@=@58080@4<@?80540=@9<@5901<84AA80<484@0<850<A0@48<=9@4040<A9@=804=@1488<40A048A<@1<8558@=0@8=409@50<4<0A8048<A=0@840B4<8418A<9<05@=8@15@5<909@<04480A<@04<8=5@900=84B@0=95<A0584<90@095A<85@<24<18@195@<<4@08@19<48B<50@49<05<08@=@40808A4<90=A584=1A@=084408A<=9@400@4<809A5<5<8A0@04<9=@08585<0@<81@4A48=09B40<0<@5940=9@A=08548@0<805<@<49A01@=490<@954B<08840=@<84@1@095<@0=489<0A458@<00B58<=481A1<8@54B<8085A0<@14<9<905@4A90<80<@4084=@<4@91A<048<A50890<4@@80=5049@=4<A80=0@85480A=1A4<8@<84095<0@0B48<@40=84<9@0=8@1490=5@4A<8104@=8@084<=841@8=1A48<41A18@5<4@0=8<48@0A0<85=8A4104=A88@40<4<08@@19<5A840<40<@81A8<4=5@818<15@15@9=49=0@8@0<4B<940<04@94<9@190@5<<418@1A4<8A8<0484=@0084<A4<@19<@194A094<@40<850@9<=:40A9A<400<8@4508A<@91<5<4@088B<400<58@90=@4@608=0A4<94<80A=8@404@08=90<4@@59<10<4A8<8A0480=4@4A19<04@<8<85@1A<806",
+      "9@04<0<A95409<A<85@0A4>19<508@@=840814A<19@<54@<08=@58180A<418<4@@480<5<0A814<9@4<A08804@<@90=5<@85041A<80=9@584<0@<@491A904<8@=41481<@05@8<<04A9A=804=14@8@8<054@18=0<84A84A<0@=815804<@4@<81<50@:09A4<4A<910<5@8840<@<8@15A1:4<=148@@480<08<A45@1<88=A40A4<809A0<4408@<<841@0=@5914A=8=148@@8<044=8A19@04>4=A08=@841084<@90<A4@408=8A06<4<A08<49@1184<@@0<95@0<851@4<85<80A950@<<9@50@940=<A841840=@1<@9540<@814<9@48@=18B04<@<815<05@89@=1504@=8481@<<084A@=490@5<80=941@4@0<80<9B491A4<5<80A<0@48A80=484<A11A4:<@814<=18A44@=818<40A04B<88<5@1A0=94<805@4A80<04@<91=49@@08<5=@04895<@048A0<=084@4A=08@409<18A<49<4@148@=11A84<=149@@4<098<0@40=8@580=5@@408==@40;58@<0A0=844<8@104A<;9@40<<804@1@48<9=@4160=@8<481A@80<458=@00<48A@40<891@5<>@914@940<>40@990<4@0<A955@8<0=51A84@>80@18<59=40@09A4<4<29A<@408048@<@8<5091@=44A=18@<840>419@18@=4804@=<08A48<A50094=@4@08=@4<09=@80605<A9@048<8<04@58@<0A85<01@=95=4@098<04@408@<4=28@08=A495@1=@04<8<@940=519@@8<408@50<41@=80<9A48@1=5@=408=9@4004<9A419B<@9<15<48@140A8<0B4<98=04@4@0<885@0=B8<400=9@5<148@@09<4840A<08<4@4<A18=@58150<8@=41@91A84<@84<09<@0584<0@08@<5419@=<B491A<049:5@=10<9@4A148<4A=08<805@<@5191<8@5482<A90A5<@4<90@84<0=@1950<A48408A<94<0@1=5@8=419A@9<054@8<091@4<4<8A0=@50:81@=4@814<14=8@9A=14048@<<8A40@04<95<09@",
+      "=480@40<A919@=5@=4809@04<A04<8<4A8008<4@5@80=8=0@55<@81@05<8<480A9@14<08=A4=9@4140<8@8@40=1<8A5A40<8A9<505<08@=5@090@8=5814@=15<8A8<0A54@81<<1@48@95<0509@<@4=18<8@408A0<41<48A<419@9<@05084A<4A8<0@0<49@0<8595A0<<94A00<84@5@0<9@<90590@4<4A0<804=8@=95@058@1<=@15894<@0B08<40<58A<8@14840@<1<85A5B=90A04<8A<059<8@0404<8@9B4<0409@=8<14@18<@44A91=@04<8<4A81@=491=80@5408<A1A<4894@0<<8A04@5<819@04<418=@0<4A81A<484=@90904@<<491@@80=5@194=<A40849@>18<1A404<8@418A<9<04@=9@05@4<800A4<94<28@=94A090@4<A4<090A8=5A84<1840@<0<B58=A90540<9@1@58<=8@408<1A4408<A@4=188<@05=49A0A048<0@=49480<@A148=<B9404=@1908<@4840=@@51=8<@4804<80A90=A409@4<50B=804<9@8A04<@=915<84@050@8<@91=40<4@894<0A<@840<1@954@8<19<05@A840<04=@8@094<4@=080<48@95@<1<90A4A=149<8A1450<9@048@<8@4<085@<108<B5@048=4=80@=@159@0<48195@=8<@05=418@4A8<08A04=A84<00<@8540=@9<490@@<15848@=085<1@1@48=<08A44@9<1A048<;4<0@<80A51<@49A509<48=0@0A8=48<@50<04@8@18<40?@49940@<49<0@<@481<814AA4<:08@50<0=9@441@=818<4@=58@15@0<8@148=9>@04<A5810<@5848<1@@08=5940@<5<8A1@80<5=1@4804<8A8@40=A5<080A58<8<04@=09@448@?04@<18<1@95840<A084@<A<841<8@1440<8A0<4@98@15<A58<0@0<859@4<1<804@4<A18049B<A8<408<@05158<@4@19=<04@9840@<=9A150>48@4A9<1A0<49=A91548<@180@4>0<58@@40=9@18<5680A<<5A908=40@0@<481<9@540A8=<814@@4<098A4<0",
+      "59@=084<0A0<:@4=@158@049<<951@90@=4A4<800@85<4<0@9@58<14<08@0@=49=9A04804A<0=84A8@4<051@9<@5<08<90B558@=1@0<58840@<0<48A<A815<@184058<A40<A89=@60A940=04<A84;0<A90@4<<@804@=4818<4@0@8<145A18<<1A69048<@0<49@8A=04@804=50A=8=48@1@914<=08B54=@1804<8A8@5<040=8A@48<0=@4188<0@519@5<@509<=A80409<5A8<4@050@=850@8<@4<09194<A=@9408=0B44A8<0@=40815<8@80@5>=90@5084A<84=0@41@=8@<185=@941408<A<A408@509<18=@49<@40914<@<@84008?@5A408<4=A08B48<08<40@5A08=08=@5<0@59A<941=1@85084B<850<@4@<08<4@19804=@0<8@44B<81A815<5<1@9=@90490@4<04<8@@94<0<84@181@=5@=14904<8@4@80=@518=5<@09904<@<@84009<@44@8<1=149A@=04818<@494@0<8@42=148<@A8=40<0A855<0@9@41<84<@9108=4A905@<<@9049<40A419@<0@<48<5@80A81<5048A=4=@19A80<48@=41>148@51@9<<@94184<0A@91<51<5B8A<1484@9<1094@==0A85:4<0@A084<0<A8584<@0=@418490=@<9@41A0<855<80@840A<1@4=91=@9440<@89@4<0<480A@904=@48<0=91@41@=488<50A40@8<95@1=A90<4<@4910>84@40=@8A951<0<8@540B<88A<40<509@=9@1414<B9@184<4<08A8@4=05@>810=5@9<490A@804<80@=4=84@14<A18A09>58@04<04<8A04@8=480<@A<40890<A4<@8415<8@1@40<89@40<08=5A<0A84@14<8<8@058<05A159@<4@<90@91<5:0@5<4<8A004<8A<@5091<@85@24<895<0@<A841490A<5<@90@840<<40A880<7@1@9<4<@50904A8<@=841480<@90<A4@58=0=850A40@;<0@=488<0@40A8<48<@41=15@948<0@@418=5@18=9<40A=8@50@08=406<@8=049B4A9<1A804<14=@98=@04",
+      "1@<84518<@@<148=84@184A0=90<A40@4<8<508@@=94049@0<4@08=817<@08<@4<5@19A<940A41<84<A8008<4@9@40=<18@54@<81@580=<14@:8=04@09A<4@8=15<059@048@<4A0<88=@50=5@08@8<408<0A4608=@1@49<84@1<4@8=01<4@8A0<84<905A0@4<8@904<<49A150<8A9=@0448<@104@=9<A0848<40@B194<940=@@8<50508@<0<A84<B40815A<8509@<9<05@<A482@8<04815A<=804@5@8<1@5<080<A84@0<8438@4=8<40@5A8<0=50@95<A90@9<050@84<=50A8804<@<8@041@=58508<A850@<A<480@91<54<@09=048@048A<8@<500:@=4A148<9A<40<481@4<1@8914@=0<@85<A85148<2@A40<80@48<48<A1B<04881@=4<590@=0@588A1<4048@<49=0A@<4900<84@@4<81=15@948A0<9@0<5841>A@940=4@<800=A48<09A48<0@450A<8@480<<@49119<5@0=8A48@04<41A=8@5<81<941@=1A480=48@4@80<95<@1@90<558@=090<6@@<084<@418158@<A81<4=084@0A49<84<@15<A089@5<14<81@14<A9<0A84@804<A<804<A58104@<8481@<80=4B@1<48=@0855:@0<9<5@0049<A8<0A4184=A@2=484@90<<4@91=85@18<14@5A<0814B8<A19<540@8=840<@A8<50<A9040<4@9841A<19@<4@<841<@40850<8A@1=859<04@<84A004@=95@80<=81@5@<8400@4=841A8=95<0@840@<40<8A19@=4@<408<@940A=81484<A008@5<4@1<8=049A814@<=804A05@=85@<80A<905048<A<85A091@4<4@<08@=094=@14815@9<B84<080=A55<90A8<1A548A0==095@0@4<8A4<90=940@@0<851<A485@8<0950@=41<8A0=8@5=@04895@1<@94<0<1@958@14<04<@8A84<14<91A4A09<9=4@0@08<408<5A=4@18058<@=@04851B8=A9<058<4@15A0<8<4B811<8@4@840=90<5@@90<440A8<84<B10<85A<@518",
+      "4<09@8@=43<09@4@950<04@<894<0AA<8400@58<41@=8=90@50A84<=840@9=0@5@4<9140@=94<9A09@0<4=148@@4<0819@4=<0A48148<@@=0858B40<58<@15<:0A@84<0=41@81A<8590@5<04A9<@84<09<0@4=184@5@>180@9=54<@81<840@@0<59941A<840=A4@90<0<@48A1<85<94@0<@91594<@2A04<94<08@09@4<@<50904@8<=09A4480<A8@=40148A<40<8@@80=48<A40=@5099<0B4048<@5@=19@048<=8@41480A<=0A940<94@8@4<1@5<09@48=119<@55<08@=@40981A4<0<@58@49<090<A4<841@4A19<84=A0=805@@148<4<A081@9>505<8@A<4089@0<4408A=<9@4114<A8508<A9@40<@=185<9@40=4@19804=@0<8@4A8<404A19<8<A50@480<=80A440<8@1@5<9A<81405<9@40@<98B04<<94A1<0A48480=@@=80484=A10@48=084=A4<8A0@1<58<@18595@0<@914<4<@08<48A0805<@1A<959@4<1<409@48A0<@0=580?9A4@8<15841@<=049@0<A484A:<048=0A@<490<40@80@8=480@5<9@<04<05@8A48<04<18@19@4=@84<1149A<80<4@4<@19<A084@148=9<0A4<8A41048<@5@<09;1@4<04<A8@94<0<@0855<90A18=4A840@<A18<5=A5805<@098=1@5A14<8<580@4@<8009@4>04=@8480<A@048<=@8158=A4081<@5048<@=@4095<A80A914<840A<@8<414<90A<0@841@5<8@4<805<90A08@=4=@049916@<16<@8508=@@840<8<A40=@1944A=810<8@5<4@08A814<815<A4<8@01A48>A5<08<805@81@=541=8A<8@40@<408841@=1A8<461@<8049A=<940A@=0848@=40@=9408A40<=41@908@<440<8A4A0<80<8@5B9<41=048@95@0=9<15A<9@06@048<4@8<004=A80A8=4A=40848<@190@5<<419@4@9<1=840@@1<850=A4:940A<<41A949@<00<84@8@40=A0<9490@5<0<4A85A8<0=508@@9=04",
+      "=5@18480<A80<A41@48=@<940480<A<49@08<@04@158<0@?48840@<<084@A9<140@4<84=@91<A08414<@99<40@@194=58@<0A085<=A18584@=10<4@849<0@194<@=08A44=@809@14<A5<09<048A@4<090?8A49A04=48@<04@19<=09@58<@40184<AA5<09@491<=15@84=@808@0<408<5A194=@<@04841A9<84=A0A<90491@=44<80A185@<@4<81=@0584=81@A04=8<91@404A8<8@<401<85@@4<809A0<448A1==05@9@8<50840@<1@4=9=0B844<90A9A<040<@48<49@0580=A@048=0<48@@59<148@0<80<A4<@158<5@91804<@19=@5A<0485@90<158<@5@<808=A05<04A8@804<@=4819@04<058<@40<A9=9@05<18@44@=08@<48219@4=941<A@8=14<0@481<48A841@<4A9<0509@<@4<19=@0848<A40084<A<1A84158<@@804<4A=089<5@0@<185904@=04A<:<A84049<0@@84=0508@<04<8A=A0499<@14<4@08@8=400@9=5905@<4<08A1<49@85@<0A184<=80@44A<098@04=08A<440<8@@=408<58A10<A854A90<@40<8=84@190<5@<48A080<4A1@5<858@0<@<0948<0A450@9<<840A1@<48@58<0@<085<8A40815A<5B=18058<@4@<80@194=05@<98=0@4<940@5<@91@04<8840A<19<4@=@904804@<49@=0<481AA=0490@<94@1<48681@=0<@848A4<1=490@9@=1408@4<408=A<40A8@<4908@05<04A=8@=48148<0@<09A48<A05085@<408=@@4<91<A0585<@09084<B@0<85<48A19@14<<@08584<A109@4<A<409408=A148=A48@1<=04@8A<0848@<50<8@144=19@A084<84<@00@4=9<914B4@<8085A0<0=8@5@14=8@148=84<0@<8A400=8A44@2=948<0A805@<=@950@=08414@<885A<048<1A@084<=@0950=5@8=85@05<08@9A=04@194<14@=8A50<80@48=83<4@<8@044<9@11=@849@<40=04@8@481<490<B",
+      "<850@1=8@595B<04A08<@1<4958<@1A048<0<A499@0<4<590@@58<04<08A09B4<=@50891=@41=@58@048<5@8<095<0@>91@5<@850@1=95480A<05@<88=50@04@=8<@85041<8A@860=8<0@559>0@=@840@50<8905A=0<A84@9<154@9<00<A58815@<<409A<049A1@84<@50<858=@09<@0448<A00=48@=5@09@18<48@04==1@949<4@1@50<85A80<18<5@1A<858<@50580@<A04<9=490B04<9@=08@4@=04:59A1<9A4<0<408B40A<91<8A5@841<9@<41@<4080A8<640<8A941@<<8A40509@<@=0489@4<104<8A<8A04<49@018<5@40A8=@<4098A0<41=48@9@04<<4;A150@<8@8<040A<84840=@<84@0A094<5<@18<84A0149<@8<@045@18=@0<584@=90=480AA=04908@<4904B<=95@0@084<5@=08841<A1<@951<@9594<0@=04@94B8<0@814<@<408<@84118<A4940=@60@8=8<15@084@<=0@95A48<04A<08@<1955@=0819@4<804<A<48A09<41@4@=80@184<05A<8=80B581@4=A6=08=A481480<@0<9@59A04<4<8@114@=8@0<84<940A058=A=@6088<@40480A<@1=94<A149A0<958<4@149@1<049<@@419=50<A98<40@<A94009@<595@<1@<408<@09518<4@419@?61<@9=@480148<@@904<8<A04=815@1@=845<@08@58<0804A<<5@91095<@4@90<B=04890<@505A<8=049@@8<149A04<4<8@18<@51480=@04<@9A048<<A804A148<9@=41480<A0=9@4=4@0880@=4048@<<@04849=1@B<490A905=4<@198A4<004<9@<08@540A<9851@<0<85@A8=04<@590A58<090@4<0<4@859<0@<@19548=@1=@915@508<804<A0<@49<A94040<8@A940=05@<89<1@55<8@1A805<8A<04<158@04@=9@841<3=@84<095@84=@04A0<91=@855@80=914<@@8<50=40A8=509@40A<89@50<@8=400<9A484@=1A084<=841@4<0@90A<84",
+      "9<@15048@=A14<84A=81<814@@=149408<@9@40=08<A5<4A80<4A0880=4@@80<44<8@11@48=4A18=94<0A@84=00<B49=09@4=8@159@17<@14<914<8@4<8@05<81@@408<=8A4090=@50A5<80A5<881@4=48<0@=48@1@=195<480@9<@5140<@90A48<A80<5A0<49590@<0@8<48<41A<5@9150@8=8@0<50<84@<85@0A4=08<51@84<80A0@=84@94=280A4=84<1A5=9@0<0A851@4<8@904<408A<94@=0@9<05<A0490=48A@0<59=80@48<41@05@8=4A8<0=@915@0<58480A<85@<00<58@@508<0@5<959<0@8<A40<08A4418=A<8@048A04<@<58014=@80@48=850<A40<@8A<940<8@158<@15A9<40<40@9408=@0@58=06@<88=1@44@<80=841AA085<<40A8@9<409@50=0<A84609=@8<A04409@>1@4=8=408A@8<50<41@848@=10<85@A0<858@50=08=@44<91@<5@80@05<88A04==480B195@<4<@808@1<5A1<495<@08@4<91<80A4804<@1A84<<81@4A<4090A84<84@=140=9@80<7@1A8<5=84@04<@08@419<@94=015<9@9<0@4=0@484A80<=4@808@50<@18<538<5A5<1@908=4@8<0A540@<8A480<<@5818@1=5@0=59<580A4<@91085@<=80A4@04<94<A801@84=95<0@<0A48@5<818<40@481@=1@8=5095@=508<@@=185<5@089A<408=A404@80<@14<8<409A09=@4<@50908<4@@=095408@=94A<048<@0850<@=@8150<A49@058=@048<4<1A98@=04048<@<9A50490=@048@<8<A41<@508A0<84B<815<A49040=@818@5<841<@184=@5<0@8<A814@4<8080A4>=@95105@=88<0A448=0@@058=<408A8<A151@84<@14<:58<@0<049A1@84<A5<098<0@458@=00<48@41@=9A480<<90@58@<40<@14818A<45<8@1@048=84<0A580<AA0<848<@40<A419048A<@0<48384<@85@0=<@0954<8@19A0<40<48@@8<51418@==7@08",
+      "48A0<=059A9<0@4@58=00@<58<A94090@=5@840<14<@95<18@@8<414<0@81@8=5=148@94A0=580<@@<804<A49014<@880A5<<@085@184=84<1@0<5@958A<091<4@@508<4@9<00<5A9=8A044@18<@15<80<9@4<8@4094>1AA0<48850@=49@<0<@:050=58@@508<<@5088=@40408<A19=@4@914<=@8058<5A041@<904<9A5<@81@840<158<@=@05890=@50A4<8A408=>084@48<@18=A04=914@4@8<10=@84804A<A4<080B85<91=@54<08@@94<0=4@09<@18504=A88<40@48A=0@185<@<50859=@0=@084049<A80B5<<@58151@<884<1B1<8A4@904<0@94<@14=9=9@0484<A14<08A=840A9A=404<1@805@8<@08<58<@50A840<50<@9058<@<@195@509<09<@5=084A8@4<04<A0884A<0@8<154<0@9<048@1@84=@<1850A<48=68@0904=@48A0<04<A8=084@9<@154A19<@84<10B5<9@804=<0A8584=1@4<9@090=4@5<8@0A508<1@4>8<9@1508<5A8<@145B08<=04@9A58<0<@50985@<00<8A440<8@A814=8@4=1148@<A0<48=8@154<19@8A<404<81A@80=5=05@805@9<@80<5=@40884<A140@8=1<84@4<0@8<@48084<1@A1:<509@4=@<518850<A>A84108<A540@8==580A@048<8A0<548<@01<@5806@9<@84<08A<054<1@8=095@184=@=49B0@0<489<A155@08<5<0@9@084<9@5<004<8A>9A04<@08585@<118<4@A<418409A<A40<808@4==A90541<8@9<5@1@490=0<4@9=0@849A<40480<@=8@04804A<5@1<924<9@@<840<A148@08=548A0<0<49@84=@0@0=85=4A084A8<08<04@194@=<40@98A<400<68@@09=558@0<59<0A9@4>0@508<<1A481<8@5=481@A804=4A<8081@<50=5@9@=814=508@8@4<108A4<40=B8581@=@04<9=@84095<0@0<A84<@84018A<5A419<40<@98<40@94<1@@804<4<8@11A4<9=0A84",
+      "58<@10@48<A<805940<@<1@59A0<49<@90548@<00<48A941B<184@<81@=54A<09=409@A<840@<1840@5<883<4A=49@048@0=5<A09=85@0A408<0A8<481<4@1@58<@90<5=0@484<8A094<1A=9@150<95@5@0<894=@0@049<148A=@<6809A1<548<0@=0@48@0<580<49@<8A04850@<7@8=009@<5<05@9A480<8A<415<08@@50<8<A4809<@1518<4@609@<0B94=580<A=1@94@4=089<5@0>85@14A81<@50<91<A8480<4@<591@4<@818A0=5084A<@0<490@9<5=048@4<0B885A0<@9<4190@=54A<08085@<@=841<408@@=048=5@81184<A81<@46@81<40=9A8@4<1@904<1<8A4=5@091<48@841A<=@80558@=0@0<48941<@4A<08@048<1<8@5<9A50094=A4@<088<0A4<5@81@194<=49A08@<054<19@08@4=A04<98A0=45<@09<085@A4<91094@<<8A15@1<594<08@9@4<1248A<480@<80<4@<5@19A<4900@8<44<1A8<581@08A<49@=40A049=A095<14<@8=B0848<40@58A<1=814@4A80=A=49080@<504<A84<@91084<@=18@48A04<A5<08408@<1@=95=4A08@84<09<05@<0@58A81<484=0@4<9@11@49=<A58081A4<480=@0<8@4A5<185@=90@=40818@4<=09@4840=A0A58<9<A04<48@1480<@@0<490A48<=490@8<B5140<@9A90<4@84=1=1@4884<0A0<8@45@19<5@0=88<A04@8<51<049A148@<@581<<94A080<5A1<@845@0=840@=98@40<18<@4A=840<409@@48<050@8<=@50808<A49<04A04@9<8<15@@84=1<A90440<@84@91<04<8AA04<89=@40<90@5=84A04<81@1@=84@41<880A5<<A1848<40A14=@958@=0@084<81<@5A508<<@40849@=20<94@A1<844<91@08@4=<50@88A4<04=8@08A04<A5<0:184=@<0@95>@8049=05@@4<8050@<8094A<=149@8@1<50<A4948<A0@581<4@0=8@048<39<5@<48A08=@05",
+      "@08<50A<48=4@818=40@490A<59>1@0@8<4<14@8@509<8<A4014<@88=40AA294<<@09448A=00=@854A=08A48<0=805@805@=@=148194=@4@<8084A1<=09@5158=@4A08=@8<40=04@99<@14@50=8<049A9@<0508A4<4<8@0@48=04=@18<@195084@<82<5A148<A=@58148@0<@0<489=1@4914<@4<1@9@9<4005A8<=@806@=184<580@1@4<848<A090A4<<@41858<@0048<AA<08581@4=1<85@40<@9=8A048A4<0@408=<@94140@=8851@=0<58@@9=250A=94480<@@094=<5@088<4A0@=9148@4<0480A=04<8@=1@4994@<0<80A40<48A4@=09@194<=1@5:490@<@4<818<40@1@8=58=41@40<@818A<5<@850A508=5@0<8=148@8=A04049@<@9<410@94=80<@5580<@<4@81A<408158@=8A<41<8@044<19@@04<94@<08<508@804A<A<95009@<4A<841<@50941<8@850B<09@<5@<0485@=81=491@904A<08@<4=418A4A<090=9@480@4<@94<09@4=104<8A=80@4@094<4=A09184@<81@=5A=840<408@4@<190B=49@048==81@55<90@84@<0@<491481@<80<5@0A8<4=4@19841=@0<A48A840<=18@54A=90@815<<05@85A8=084<0@1<@85<@084418=A14<A98<@40@851<0=48@4@80=A80<5<0A4884=@15<09@=8@059A4<0@0=48048A<4A8=09<0@4@048<08<5A=5A081=8@5<A50840A8<@8<40940=@<9@400<58@@4<099@1<5409A<=840@9=1@5@084<4A<9014@=9580A<904=@A4<090<@84<@941=@195@4<0849@=0905@<1<95@1@8<54<A81@841<90<5@<40A8=418@@04=909A4<4<8@19A<054@=18=1@852<85@@84<0840A=@41=81@58<9=@4048<1A<08A480<@55@0=9<480@@=48109A6<184A=<4@0880<5AA=0854@8=00A8<49<@5140<:A@840<=41@815<8@48@<0=04@9@<8258A04=4A>80=41@9@084<9<50@08A<4",
+      "<@05884<0A0<@95508@<@97<0@804=<480@1@4<981<A44<@81185<@@196<4A<08<5@909<0@49@0<509A4<@4<805<90@=14@8A8<405<80@=A18514A=8804@=49<0@05@9==08A48@4<0A<0581@=854=@08<085B@84=1841A<=185@84<@0A80<54<A180@48=19@4<@04<84<80A94<A0<@19585A=048=0@0<5A8B194<<@084A8<402A4=88<0@540@8=<590@@194<<9A154@0<80<59A84<@091@=50<85@<@590480@<@4=089A<140<58@@49<0<0@48591A<04=@9A148<8<A41481<@<@81548<A08<04@=1@85@580=0@4<984@<1@=148<850@409@=0A<858<1@404<9@<A50848A=0A184<@<804<40A88@=5040@8<185>A=@1850<84@915A<58@=1@4<0:0@<49@580<=95@180A<44<18@1=84A90<@4<A408@408<48@=1@48=118<@54<08@=1A498A40<A0=484<08@8A4<0348A<<9@0595@0=08<@5=048@4A9<0@=049A058<9A0<409<5@<48@04<A08=581@@80=51<5@84A<8090@4<5@80<<84A19<04@04@=9@0=948<@1508<5@408@<@40=8=@5918<@15=04@:A5<801A94<581<@049A<=805@8<A154@<81B04<9<@8418<40@@1<95481A<04A=8@4<80<0A588<0@54A91=194<@90@=5<84A0A5<180<84@5@08=@490=08@<5<A5905<0@990<4@4A91<<0@95840<@A8<400=4@80@=48=85@0A481<4<09@90A=4A05<81<9A4=409A49@0<8@<411@84=9<A0550<9@@84=0<40@990@=54A81<@8<501<49@=40B8A8<41<480@0<5@981@<54@18=8A15<A95<0=0@854<80@14=@91@=5858@0<@08<4=428@8=4A150@<9@<084<490A8A<40184@<4=81@A04<89A<40<81@404@9=@84=1<41@880<5@1<A864A80=18@<49<50@@084<<40A84@=91<815@@4=804>A09804@=1A8<404=A9@94<04<08A<@90480@4=4A=190<48@@58<0=80@581A5<",
+      "4<80@0A49<94<B0@80=5<0@58A4<180<58A=09@449@<08@16<408<@0@59=9<0A4<8A40@4=09<@48104A<881<@5A804=4<90@0=48A@481<50=@9=9@409@0<5084=@A0=48<5@808=1@54A81<=81A49@5<00<@48@480<50<9A<841B9@=51@50=850@9<0<8@50=8@54A08<A5<09904<@<8A404<A18048=A9@04<>95@0@0<948<@50049<A@048<=91@44@=0849@1=0<8@5840=@<@491A0<4804@<8805@<@=18459<0A=@840@581=90A<448<@10<48@<@04990=@50=48@5A0<8@491<=8@4041<9@8@5<1=4@090<8A4A804<84=@1<A408@<08518@4=408=@A9<41804=@0<8@45@08<<5@19=@8414=@08804<A18<A5@518=<850@85A<10<8A4@0<485@08==81A4904<@4A80<@5<800<A58095@<8<04A<@804A4<8150@<8<08A4480<@1@48<9=@41@5<088@=51480@=05@<8=048@A<9044@8<1@148=9<A0518<5@<50@8@04<8<5A801@84=58<0@9<1@5@95=0>0A49148@<4<18A8A=04=19@4@508<5@=088<@40094<A04@=8<841AA184<9<0@44@=918@04=A84<00<9@440=8@<4A194<81A80<A4@41<9<8@401@58<841<@5<@18=85@0A184<0@=958@14==058@49@<0A<80404<A89<1@5@48<0=851A40A8=0@<4948=@015@8<=A048@08=58<41@<1@5905<9@4<8A08@60<@91<515@=840<8A<@8149<4@1B904<=581@1@4<88=0@540A8<@9<40A4<189<4A0<814@40@8=0@8<5@4<188<A50408A==@085095<@1<84@@8=05=@59140@<8940@=A84<00@=48=480@8<1A441@9=084<@4<1@9@1<84=@84294A0=<58@10=A485@08=814<@A8<048<4A1=8@05409<@0A<48@508=9@=14<0@48@84<2149@<4<09A5@90<8<4A118@<5@0<49<408@@508=184<@4@<098<A40<08B4148=@80<@5<9A40A=4094A08=0@9<5=158@A804<84<@14<@19",
+      "04<8A8<@515@80<@82<5=15@8<8@15@048=148<@8A<404<0A80B9<59<A40@841<50<@8=419@<48A0@1<851<A489@60<480<@9<1@5@5<80<941A1@84<40A<99@<1441@9<A84<0<40@80=84A18A5<<A08584<1@5<8@0@04=9@9<150<84@840@<<A49040A=9=418@@04<89@=4148A0=0<8A484=0@A<481<A04;09@=4508@<<0@85@804<0=5@884=1A4A9<1048<@A8<054=@919A04<=05@914<A9@084<9@4<04<18A=9@04@=940<8A051@48<940<A60<@80@5<88=05AB8<14509A<<4@800A5<894@0<=81A4A<84040=8@<15@8@5<904@80<09@=48<04A94<1@A09<40=A58<@590480@<84@<1185@=A=049<A80441<8@@148=09<4@<@80484A=14<0A9@=80504<9@=8A404@0=8914A<A<8140A=48815@<=409@48@=008<5A4<@18850A=<A480@09<490@<4@=04948<A0<480A1@58<8=@05048A<=904@5@=90A04<8<A480A1=4819A=44<81@841@<91@<54@81<@8<50<409A1<4A8<805A1@=844<9A0@04<885@1<8A=05@85<0<0@585<19@049@<=@1488<40A059@<58@=0@0=9419=@5508<@@408==@4089=@41@8<51<08@59<50@5@08=04@=9A=518=8A405@19=048<@80<@4A840=90@=54<8@104<8@<@1491@=484=@80804<A@480==91@40:<A4=409A@084<5<@089@5<1<81A5A0<4895@0<4@8<20<58A=84@090<5@@40<90<A844A81<4<@9108=@5940=@A184<<A4191@9=59<41A60@8<@8<40=51@884@=018<4A@<4194@08=<19@59@5<14<81@04<A9@814<<0@8518<@595@0<@04<8=A8414=09@<81@680<5@0A5<95<A80A581<14@=88<4@148=1@A0:4<<A085=@8404=0A9804<A05@8=@9=051<5@950@8<@8=04=A841840<@@1<8508A4<5@0=8=49@09=40A<@591940@<A=80408<6@40@=8@1=85=8@410@5<94<80@840A<",
+      "19=@45<81@@048<=@04894@=1A0<851@84<4=@18<94@0840=A@=94158=0@9@0<504@8<<04A88<15@@941<4A=8104A<8=08@44A=08=90@5@<84006A8=904<@184@=8<A41=A084@5<09408=@4@?81=5A08@184<184<@8=0A41<48@8A1<4@8<40508@==5@09<4@1891<5A4<8@0A90<40@58<14@=8@<084<A84148<1A904@<<8A155@08=A<840904<@04=@:<A18585A0=50<@90<85@@84<08@4<1A<049=8A0540=9@059@<1@8=5@509<=8A618<40A50=@814<8@91@<5=85@1@=0484A80<18@<5@480=40<8@8<5A0<A148A=4184@9<108@5<90<A4<408A<8@505A<088=1@5048<@A048<94<@05<09@08A4<@04<9=@915=84A10=A844@1<984<1@A194<84<0@580A<=1@49@=5800@9<5<84@1@5<194<08@80A4=1@9<5=40@91<48@80A=4@8<504A80<@95<00<9@4<4@089@04<40<8A1A49<5<0@8=085@A9<1484@=1A814<0@=95904<@4<8A0<5@0909A4=804<@5<8@0@4<19=@09414=@99<@40508<@<A084@840=<8A141A<48840=@@049<4<8@10=85@=41@940A8<@8<048A4<1@=48095<0@0@8<4480A=<0A58@904=9<@0540<8@1@4<8<48A1@48<148=1A0<5A99@04<<1A854=@908@14<048<AA8<05<05A8@094=284<A<4@909<0A44@=08=581A8<0A40@4<851@9<@9=40=8@508<1@441<8A@480=0A5<9<40A9@84=01<94@8A<1450@8<<A048A4<8008@<5419@=9<40@4<@180@8=594<@1A804<<148A4@=808<@05049@==805A@14=9<814A84<@041@=8@<8150A49<168<@80A4<5@=18=80A4@<49150@8=19<4@<48A18@0<4@=408<1@955@90=94<A0085<@A=048A0=485A18<84A=00<8@4=941@95@<148<0@A<0490@48<<18B49@4<10<85@A0<85<41A849@0=8@1=4058@=40<8AA=409<8@5018A<48A15<<48@0@=50840<9@",
+      "5<0@9@49<09A<0408A4=<048@1=@85@095<480<A85=@0<B509<@149@840=1<8@550<8@95@=180<4@18@=5A=4804A80<<50@804<8A4<8@0=@15890@=4@940=<851@A0<490<A844@8=1940@<9<5B10@84=580<@<0A85@5<0948<@1158<@=A049@148=8=A14815A<4<09@<@805A8<4004A=95A80=9<@4008<A5@04<9=419@085A=@08<5<A1484<A8184=1@<A480408@<18<5@8=A04@50<89<0A4@8<51=580@1@4<840A9<@58<1<A40818@4=40<9@8=0A4@950<4<@80048<A<@04891=@4@480<48=A0<A2841<@59904<@0=@494@90<=84A0840<@A0<85@<1855@90<05<A9904<A<8@408<40@<@84118<A5A40<850@8=41@9<05<A8@91<58<40A<@84015@=8@=5809@04<48<0A=08A45<9@194<0@@049<<@04919@<4=80@41<85@@14<84A=8095@1<185A<840<@4<@81@0=49<@9050=@844@1<8=48A090<4A@940=@<5099@<4040A8<048<A=90@408@=5409@<84<1@A=581<A0494@8<1@9<05=41A80<49@90A4<04<A9@85<0=1@845@80<9=05@149@=@=0859@4<148<0@<0A480@8=5<409@A8<40804@<4=@19@9<504<0@805A8<<A804815<A@094=1@<858<40@49@<1=41@94@<800<4A8@80<4=481@91@4=<4A18@95<09@04=0<8A450<9@<8A145@0=8@4<80805@<1<94A8<0A458<1@@048<=@85115@<9<40@8094<AA<90441@8<8@=51=@059@18<484<0@195@=4=A90@08=5840@<0<48A=9@514@<092=@494@18<=480@80<A4@94<158@1=@0<850<84@8A4=0=40@9950@<<A850@8=140<48A40@<848@0<0<9@4A04<8=419@9@=518=A04@408<=185@0A5<848<@02<5@940@8<8A<04A48<1<805@=1@94480@=1<84A9@4=0A5<0885@0=<04A9@8<404<09@1@8<508<A4=085@9@4<1@408=5<@0909=@49@41<A<048508<@=4@81",
+      "9@=0408@4<A40<8<158@5<8A0814@=4=@19048<@=@085A9<4104A8<40?@8=815@@<8148A5<085@=1<@4080=8@5A906<50<8@184<A@=9044B=9091@5<=40@8@59<018@4==048@4A<089<0@5<04A99@14<@4<804<90@19@<4@<4819@=04<805@408A<15@<9A0=48841@<084<@4<@81<@91548@=094<1A=08@4A<0490@59<5@8=01<48@@8<0591A4<<40A8<91@514<8@A=4085@8=080@4<<80A415@9<4@8<0@1<489<40A580@<0<48A=0A48A49=18@<14419A<86<0A0=@85=@148@84<00A8<58<4@148A0<<519@@0<49@4<188=A40=@085184=@409A<=19@4@5<805@1<88<41A08@4=0@58<41@<8A<84095<0@<80A408<4A<5@184@18<A08<48=4@11@58<@4<0880@=4=904A4<9A05<9@1840<@1@=95=0@48@850<51A<884=@00<49@<A805@814=4@=81A14<8=491@08@4<9<0A45@=819=@05084<@@084=<41A9184<@@409<50<@88=A40=@9158<40A@18=5490@<0@<48<4A908=4@1A80<5<095@4@<0905@8=80=A448A0<1@4<9<408@@<84105=9@A284<8A4<04<1@8<9@15840A<=084@4@=80@=50819@<514A=8@048<=@81549<A09<04@940A<58=1@=0@48@=4801@9<5@<4819@=0419@4<408=A=40A8<A048508<@085@<@5<918=A04<0A58@8<041=48A5@8=1940@<4<8A004<9A@804<=@51890@=5=@159184=@4<A81@480=80<@5=815@0<A8594=@0@04<84A90<19<4A=48A0@=4084@18<91@=4@<14850<9@048A<9A4<0=9@0518<A4914<@5@08<=5@09@<9410<49@A58<1=A04881<@449@1<148@<@=41848@?0=@08590<4@<481AA048=8<@505@0=809<@4=1@5904<9B9=0@4@84=14@80<4@09==4A081<85@80<@4B94<091@=5@481==@05858<@00<58A1<49@480@<A49<0=1@488@=1604A8<@=05858<0@9@4<0<08A4",
+      "=40A;9@5<048@0<@0<840<95A90A4=094<@4@<80A<904=40A84<91@841@=A84<0<0@851A=484A90<9=4@0@40<818<5A=0@8481@=5=@8415<0A804<8@A940=904@<<A8405<09@08A=5@4<09<@48184A0<4=0@818<5@A19<5=9@14@058<5<0@9148<A9A<40=94@04@08<049=A8<A04@1<49158<@<@48181@4<4<0A9A8<15A58<00=48@48A0<80<@5<@05984<1@4<@81A04<80@84==91@548=A10<A49@590<<@085914=@<1@954@8<1A=408840@<19<5@1@=84<49A0@04<88=05@58A0=A04<858<@10A94<8<@15<419@8=0@4<@508@9<4115@8<408<A8<A05148@==@481580<@@0<58840B<40@<9<850@A<9400@=8515@8<@04<9=805A5<8A09@=05=4A80409<A8=0@4@941=0@=491<@59409<@<A085@840<94<@11@58=@=80484<A1580<@=0@490@84=@=18584<1@58A=0<15@9<1@9548<0@940A<@=9410@5<98<1A4408<@0@<49@940<=5@9104A<991<@54<08A@940=<@850A850<9<0@55@8<004<8@=1@59=9@1550=@8148<@@=4818A04<<A9410<A95804<@481@=@5<19@0=485A08<8=@05185<@=49@0@1<484=09@<A805085@<94@=1=0@95@4<081=84@490A<8@4=0=590@1<@495@18<@94<090=A4=0@495A80<84=@11<48@@81=519<@59<04@@048=4A8=0=4@18=@04851@9<@84<01=8@484<1A18<4@=@915@40<98<5@040A8=48@<0=@195@=408149@<91<5A=5@81195@<5@0<8@=80490=5@<5@81815@=0<84@A8<054@1<9184<@=18@5@=0494A=8094@1="
+    ].join("") }
+  ];
+
   // src/logica.js
   var logica_exports = {};
   __export(logica_exports, {
@@ -2783,6 +3079,7 @@ body {
   iniciar({
     id: "correnteza",
     NIVEIS,
+    ENIGMAS,
     DIARIOS,
     AULAS,
     regras: regras_exports,
@@ -2806,7 +3103,7 @@ body {
       16: "Daqui em diante, às vezes uma pista só não basta. Procure duas perto da mesma casa."
     },
     textos: {
-      comeco: "Toque numa casa vazia e escolha a direção. As que têm cadeado já vêm prontas.",
+      comeco: "Toque numa casa vazia e escolha a direção.",
       repetida: "Direção repetida na linha ou na coluna.",
       fixa: "Esta casa não muda.",
       fim: "Todos os barcos chegaram aonde deviam."

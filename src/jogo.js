@@ -2,6 +2,7 @@
 import { AULAS } from "./aulas.js";
 import { iniciar } from "./base.js";
 import { cena } from "./cena.js";
+import { ENIGMAS } from "./enigmas.js";
 import * as logica from "./logica.js";
 import { NIVEIS, DIARIOS } from "./niveis.js";
 import * as regras from "./regras.js";
@@ -12,7 +13,7 @@ const NOMES = ["para cima", "para a direita", "para baixo", "para a esquerda", "
 
 iniciar({
   id: "correnteza",
-  NIVEIS, DIARIOS, AULAS, regras, logica, Visual, cena,
+  NIVEIS, ENIGMAS, DIARIOS, AULAS, regras, logica, Visual, cena,
   pronto: Promise.all([pronto, fontes]),
   anota: true,
   capitulos: [
@@ -30,7 +31,7 @@ iniciar({
     16: "Daqui em diante, às vezes uma pista só não basta. Procure duas perto da mesma casa.",
   },
   textos: {
-    comeco: "Toque numa casa vazia e escolha a direção. As que têm cadeado já vêm prontas.",
+    comeco: "Toque numa casa vazia e escolha a direção.",
     repetida: "Direção repetida na linha ou na coluna.",
     fixa: "Esta casa não muda.",
     fim: "Todos os barcos chegaram aonde deviam.",
