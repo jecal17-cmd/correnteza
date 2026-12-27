@@ -1,0 +1,22 @@
+Cada número conta um caminho: quantas setas o barquinho segue até sair do rio. Descubra para onde a corrente vira e leve o barco até a saída.
+
+Correnteza é um quebra-cabeça de dedução com setas e redemoinhos, para quem gosta de sudoku e quer uma regra nova. Não depende de reflexo nem de sorte.
+
+COMO FUNCIONA
+• Cada linha e cada coluna tem uma seta de cada direção, sem repetir.
+• A pista diz quantas setas o barco segue até sair ou cair num redemoinho.
+• O sinal ∞ avisa que dali o barco gira para sempre.
+• Toque numa casa e veja o barquinho navegar.
+
+SEM CHUTE
+Todo tabuleiro tem uma única solução, e sempre há uma casa que dá para decidir pelo que está à vista. Se travar, a Dica mostra qual é e explica o porquê, em vez de só dar a resposta.
+
+O QUE TEM NO JOGO
+• 3.000 enigmas em três dificuldades: Riacho, Rio e Mar aberto.
+• Um desafio novo todo dia.
+• Aulas curtas dentro do jogo: você aprende jogando.
+• Desfazer, anotar e apagar à vontade, sem cronômetro e sem vidas.
+• Funciona sem internet e não pede cadastro.
+• Música e ambiente próprios, com volumes separados.
+
+Um jogo brasileiro da Bentevi Apps.

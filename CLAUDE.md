@@ -1,6 +1,6 @@
 # Correnteza: contexto do projeto
 
-Quebra-cabeça de lógica para celular, da Bentevi Apps. Descubra as setas da corrente e leve o barquinho até a saída. Estado: protótipo jogável no navegador e em APK de teste, ainda fora da Play Store.
+Quebra-cabeça de lógica para celular, da Bentevi Apps. Descubra as setas da corrente e leve o barquinho até a saída. Estado: jogável no navegador e em APK de teste; app criado no Play Console em 27/12/2026, a caminho do teste fechado (textos, imagens e respostas em `docs/loja-play/`).
 
 Ao terminar uma mudança, explique em português simples o que mudou e diga o comando exato para testar.
 

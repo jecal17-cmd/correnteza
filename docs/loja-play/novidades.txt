@@ -1,0 +1,4 @@
+Primeira versão de teste da Correnteza.
+• 3.000 enigmas em três dificuldades: Riacho, Rio e Mar aberto.
+• Aulas dentro do jogo, desafio do dia e dicas que explicam o porquê.
+Conte o que achou: em que nível parou e o que não ficou claro?
